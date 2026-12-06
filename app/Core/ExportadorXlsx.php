@@ -45,7 +45,12 @@ final class ExportadorXlsx implements ExportadorInterface
     {
         $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>';
         foreach ($encabezados as $i => $enc) {
-            $ancho = max(12, min(45, mb_strlen($enc) + 6));
+            // ancho según el texto más largo de la columna (encabezado o datos)
+            $largo = mb_strlen((string) $enc);
+            foreach ($filas as $fila) {
+                $largo = max($largo, mb_strlen((string) (array_values($fila)[$i] ?? '')));
+            }
+            $ancho = max(10, min(50, $largo + 3));
             $xml .= '<col min="' . ($i + 1) . '" max="' . ($i + 1) . '" width="' . $ancho . '" customWidth="1"/>';
         }
         $xml .= '</cols><sheetData>';
