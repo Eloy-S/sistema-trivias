@@ -1,0 +1,5 @@
+storage/logs/*.log
+public/uploads/avatares/2*
+public/uploads/premios/2*
+.DS_Store
+Thumbs.db

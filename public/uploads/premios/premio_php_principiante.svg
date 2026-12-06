@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><style>.shine{animation:sh 3s linear infinite}@keyframes sh{0%{transform:translateX(-160px)}100%{transform:translateX(160px)}}.b{animation:pulse 2.4s ease-in-out infinite;transform-origin:100px 100px}@keyframes pulse{50%{transform:scale(1.04)}}</style>
+<defs><clipPath id="c"><circle cx="100" cy="95" r="70"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CD7F32"/><stop offset="1" stop-color="#777BB4"/></linearGradient></defs>
+<path d="M60 150 L45 215 L75 200 L90 220 L100 160Z" fill="#777BB4"/><path d="M140 150 L155 215 L125 200 L110 220 L100 160Z" fill="#777BB4" opacity=".85"/>
+<g class="b"><circle cx="100" cy="95" r="80" fill="#CD7F32"/><circle cx="100" cy="95" r="70" fill="url(#g)"/>
+<g clip-path="url(#c)"><rect class="shine" x="60" y="0" width="30" height="200" fill="#fff" opacity=".25" transform="skewX(-20)"/></g>
+<text x="100" y="108" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="34" fill="#fff">PHP</text><path transform="translate(85,150) scale(.55)" d="M0-20 6-6 21-6 9 3 13 18 0 9-13 18-9 3-21-6-6-6Z" fill="#fff"/></g></svg>

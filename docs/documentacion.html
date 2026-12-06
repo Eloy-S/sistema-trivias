@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentación TriviaLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: documento técnico para entregar y revisar
+   IDEA el expediente de un proyecto: portada, índice y planos
+   PICTURE el mapa de cobertura de los 19 requisitos sobre la franja índigo
+   COLOUR índigo #1B1442 de la app, violeta #5B3CC4, amarillo #FFC93C para lo importante
+   TYPE Outfit para todo, JetBrains Mono para código
+   LAYOUT portada índigo a todo lo ancho; debajo texto en columna de 960px con índice */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110c2c);--ink:light-dark(#1d1838,#ece9fb);--soft:light-dark(#5e5a78,#b3add6);--line:light-dark(#e6e2f6,#2c2557);--tint:light-dark(#f5f3ff,#1a1440);--vio:light-dark(#5B3CC4,#a995ff);--sun:#FFC93C;--indigo:#1B1442}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.portada{background:radial-gradient(900px 420px at 90% 0%,#5B3CC4,transparent 65%),var(--indigo);color:#fff;padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.portada .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.portada h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.2em 0 .35em;text-wrap:balance;font-weight:900}
+.portada p{color:#d9d3ff;margin:.4em 0;max-width:60ch}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin-top:18px;font-size:15px;color:#cfc8f7}
+.meta b{color:#fff;font-weight:600}
+.cob{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px}
+.cob h3{margin:0 0 4px;font-size:18px}.cob small{color:#cfc8f7}
+.cob ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.cob li{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.07);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.25}
+.cob li b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sun);color:var(--indigo);font-size:13px}
+.cifras{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}.cifras div b{display:block;font-size:30px;font-weight:900;line-height:1;color:var(--sun)}.cifras div span{font-size:14px;color:#cfc8f7}
+@media(max-width:860px){.portada .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="portada"><div class="in">
+ <div>
+  <p>Universidad Tecnológica de Panamá · Desarrollo Web · Grupo 1S3122</p>
+  <h1>Sistema de Trivias TriviaLab: documentación del sistema</h1>
+  <p>Aplicación web en PHP con MVC para capacitar mediante trivias por tema y nivel, con premios, ranking, retos QR y reportes en Excel. Este documento reúne los requisitos, el modelado UML y el diseño de la base de datos.</p>
+  <div class="meta"><span>Integrantes</span><b>(nombre, cédula) · (nombre, cédula) · (nombre, cédula)</b><span>Período</span><b>II Semestre 2026</b><span>Código</span><b>1269 · horario 2806</b></div>
+  <div class="cifras"><div><b>19/19</b><span>requisitos cubiertos</span></div><div><b>14</b><span>diagramas UML</span></div><div><b>16</b><span>tablas</span></div><div><b>63</b><span>preguntas de ejemplo</span></div></div>
+ </div>
+ <aside class="cob"><h3>Mapa de cobertura de la rúbrica</h3><small>Cada requisito tiene su módulo; la sección 10 indica dónde verlo.</small><ul><li><b>01</b>Login y control de errores</li><li><b>02</b>Registro de usuarios</li><li><b>03</b>CRUD temas y preguntas</li><li><b>04</b>Niveles bloqueados</li><li><b>05</b>Premios con imagen</li><li><b>06</b>Opción múltiple y V/F</li><li><b>07</b>Avatares con «activo»</li><li><b>08</b>Puntos, % y ranking</li><li><b>09</b>Preguntas por tema y nivel</li><li><b>10</b>Acceso por QR</li><li><b>11</b>Singleton</li><li><b>12</b>Errores en desarrollo</li><li><b>13</b>Validador</li><li><b>14</b>Interfaces</li><li><b>15</b>Reporte y Excel</li><li><b>16</b>Imágenes animadas</li><li><b>17</b>Página pública</li><li><b>18</b>Calificaciones</li><li><b>19</b>Registro público y QR</li></ul></aside>
+</div></header>
+
+<style>
+.indice{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.indice .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);white-space:nowrap}
+.indice a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+.indice a:hover{background:var(--tint);color:var(--vio)}
+@media(max-width:900px){.indice{position:static}}
+.scroll{overflow-x:auto}
+main{max-width:1000px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 80px}
+main h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:2.2em 0 .5em;padding-top:.6em;border-top:2px solid var(--line)}
+main h3{font-size:21px;margin:1.8em 0 .5em;letter-spacing:-.01em}
+main h4{font-size:17px;margin:1.6em 0 .4em;color:var(--vio)}
+main p,main li{max-width:72ch}
+main a{color:var(--vio)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0 8px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--tint);font-weight:600;white-space:nowrap}
+code{font-family:'JetBrains Mono',monospace;font-size:.86em;background:var(--tint);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre:not(.mermaid){background:#140f35;color:#ddd6ff;padding:16px;border-radius:12px;overflow-x:auto}pre code{background:none;padding:0;color:inherit}
+hr{display:none}
+.dia{margin:18px 0 26px;padding:16px;border:1px solid var(--line);border-radius:16px;background:light-dark(#fcfbff,#151036)}
+.dia pre.mermaid{margin:0;background:none;text-align:center;min-width:560px;color:var(--soft);font-size:13px}
+.dia svg{max-width:100%;height:auto;cursor:zoom-in}.dia.zoom svg{max-width:none!important;cursor:zoom-out}.dia figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 50px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+@media print{.indice{display:none}.portada{print-color-adjust:exact;-webkit-print-color-adjust:exact}.dia,table,figure{break-inside:avoid}main h2{break-before:page}}
+</style>
+<nav class="indice"><div class="scroll"><a href="#sec-enlaces-del-proyecto">Enlaces del proyecto</a><a href="#sec-1-introduccion">Introducción</a><a href="#sec-2-requisitos-de-instalacion-del-sistema">Requisitos de instalación del sistema</a><a href="#sec-3-requisitos-funcionales">Requisitos funcionales</a><a href="#sec-4-requisitos-no-funcionales">Requisitos no funcionales</a><a href="#sec-5-modelado-funcional">Modelado funcional</a><a href="#sec-6-modelo-estructural">Modelo estructural</a><a href="#sec-7-modelo-dinamico">Modelo dinámico</a><a href="#sec-8-base-de-datos">Base de datos</a><a href="#sec-9-patrones-y-tecnicas-aplicadas">Patrones y técnicas aplicadas</a><a href="#sec-10-correspondencia-con-la-rubrica">Correspondencia con la rúbrica</a></div></nav>
+<main>
+<h2 id="sec-enlaces-del-proyecto">Enlaces del proyecto</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Enlace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositorio del proyecto</td>
+<td><code>https://github.com/&lt;usuario&gt;/&lt;repositorio&gt;</code></td>
+</tr>
+<tr>
+<td>Backup de la base de datos</td>
+<td><code>https://github.com/&lt;usuario&gt;/&lt;repositorio&gt;/blob/main/database/trivias_db.sql</code></td>
+</tr>
+<tr>
+<td>Video explicativo</td>
+<td><code>https://youtu.be/&lt;id-del-video&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-1-introduccion">1. Introducción</h2>
+<p>TriviaLab es una aplicación web para <strong>capacitar mediante trivias</strong>. Los jugadores se registran en una página pública, eligen un tema (PHP, JavaScript, Laravel u otros que se agreguen) y avanzan por tres <strong>niveles de conocimiento</strong> — <em>Principiante → Novato → Experto</em> — respondiendo rondas de preguntas de opción múltiple o verdadero/falso contra reloj. Cada nivel aprobado otorga una <strong>insignia</strong> con puntos de bonificación. Los usuarios administrativos y operativos alimentan el contenido (temas, preguntas, premios, avatares, retos QR, noticias) y consultan <strong>reportes de avance</strong> exportables a Excel.</p>
+<h3>1.1 Alcance</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Incluye</th>
+<th>No incluye</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página pública informativa, registro e inicio de sesión de jugadores</td>
+<td>Pagos o suscripciones</td>
+</tr>
+<tr>
+<td>Juego por tema y nivel con temporizador, sonido y animaciones</td>
+<td>Aplicación móvil nativa (la web es responsiva)</td>
+</tr>
+<tr>
+<td>Premios, ranking, avatares, calificaciones</td>
+<td>Envío de correos electrónicos</td>
+</tr>
+<tr>
+<td>Panel administrativo con CRUDs, retos QR y reportes Excel</td>
+<td>Multi-idioma</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 Tecnologías</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Servidor</td>
+<td>PHP 8.1+ (sin framework), Apache (XAMPP)</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>MySQL 8 / MariaDB 10.4+ con PDO</td>
+</tr>
+<tr>
+<td>Interfaz</td>
+<td>HTML5, CSS3 propio (<code>public/assets/css/app.css</code>), Bootstrap 5.3, Bootstrap Icons</td>
+</tr>
+<tr>
+<td>Scripts</td>
+<td>JavaScript, jQuery 3.7, jQuery DataTables 2, Chart.js 4, qrcodejs, canvas-confetti, Web Audio API</td>
+</tr>
+<tr>
+<td>Arquitectura</td>
+<td>MVC + Front Controller, Singleton, Interfaces, Validador</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-2-requisitos-de-instalacion-del-sistema">2. Requisitos de instalación del sistema</h2>
+<h3>2.1 Requisitos de hardware</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Servidor (mínimo)</th>
+<th>Servidor (recomendado)</th>
+<th>Cliente (jugador)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procesador</td>
+<td>2 núcleos 1.6 GHz</td>
+<td>4 núcleos 2.4 GHz</td>
+<td>Cualquier equipo o teléfono de los últimos 5 años</td>
+</tr>
+<tr>
+<td>Memoria RAM</td>
+<td>2 GB</td>
+<td>4 GB o más</td>
+<td>2 GB</td>
+</tr>
+<tr>
+<td>Almacenamiento</td>
+<td>500 MB libres</td>
+<td>2 GB libres (imágenes subidas)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>LAN o Internet</td>
+<td>Conexión estable de 10 Mbps</td>
+<td>Wi-Fi o datos móviles</td>
+</tr>
+<tr>
+<td>Otros</td>
+<td>—</td>
+<td>—</td>
+<td>Cámara (opcional) para escanear el QR, bocinas para el sonido</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 Requisitos de software</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Versión</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sistema operativo</td>
+<td>Windows 10/11, macOS 12+ o Linux</td>
+<td>Servidor de desarrollo</td>
+</tr>
+<tr>
+<td>XAMPP (Apache + MySQL/MariaDB + PHP)</td>
+<td>8.1 o superior</td>
+<td>Servidor web y base de datos</td>
+</tr>
+<tr>
+<td>Extensiones PHP</td>
+<td><code>pdo_mysql</code>, <code>mbstring</code>, <code>fileinfo</code>, <code>zip</code></td>
+<td>Conexión, textos, imágenes y exportación a Excel (sin <code>zip</code> se exporta CSV)</td>
+</tr>
+<tr>
+<td>Navegador</td>
+<td>Chrome, Edge, Firefox o Safari actualizados</td>
+<td>Cliente</td>
+</tr>
+<tr>
+<td>Git (opcional)</td>
+<td>2.x</td>
+<td>Clonar el repositorio</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 Pasos generales para la instalación</h3>
+<ol>
+<li>Instalar <strong>XAMPP</strong> y arrancar <strong>Apache</strong> y <strong>MySQL</strong> desde el panel de control.</li>
+<li>Copiar la carpeta <code>sistema-trivias</code> dentro de <code>C:\xampp\htdocs\</code> (o clonar el repositorio ahí).</li>
+<li>Abrir <code>http://localhost/phpmyadmin</code> → pestaña <strong>Importar</strong> → elegir <code>database/trivias_db.sql</code> → <strong>Continuar</strong>. Se crea la base <code>trivias_db</code> con datos de ejemplo.</li>
+<li>Revisar <code>config/config.php</code>: por defecto usa <code>root</code> sin contraseña en <code>127.0.0.1:3306</code> (configuración estándar de XAMPP).</li>
+<li>En <code>C:\xampp\php\php.ini</code> verificar que la línea <code>extension=zip</code> no tenga <code>;</code> al inicio (para exportar <code>.xlsx</code>) y reiniciar Apache.</li>
+<li>Abrir <code>http://localhost/sistema-trivias/public/</code>.</li>
+<li>Ingresar al panel en <code>http://localhost/sistema-trivias/public/index.php?r=admin/login</code> con <strong>admin@trivias.com / Admin123*</strong>.</li>
+<li>Jugar con el jugador de prueba <strong>ana / Jugador123*</strong> o crear una cuenta nueva.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Usuario de prueba</th>
+<th>Correo / alias</th>
+<th>Contraseña</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrador General</td>
+<td>admin@trivias.com</td>
+<td>Admin123*</td>
+<td>Administrativo</td>
+</tr>
+<tr>
+<td>Operador de Contenido</td>
+<td>operador@trivias.com</td>
+<td>Operador123*</td>
+<td>Operativo</td>
+</tr>
+<tr>
+<td>Ana, Luis, María, Carlos, Sofía</td>
+<td>ana, luis, maria, carlos, sofia</td>
+<td>Jugador123*</td>
+<td>Jugadores</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-3-requisitos-funcionales">3. Requisitos funcionales</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requisito</th>
+<th>Módulo / archivo principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-01</td>
+<td>Login administrativo con control de errores (campos vacíos, formato, credenciales, usuario inactivo, bloqueo tras 5 intentos).</td>
+<td><code>Admin/AuthController</code></td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>Módulo de Registro de Usuarios: agregar, modificar y consultar usuarios administrativos y operativos (correo, nombre, cédula, rol). El registro está en la sección Usuarios, no en el login. La cédula <strong>no se puede editar</strong>. Listado con <strong>jQuery DataTables</strong>.</td>
+<td><code>Admin/UsuariosController</code>, <code>Models/Usuario</code></td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>CRUD de temas (PHP, JavaScript, Laravel…) y CRUD de preguntas relacionadas a cada tema.</td>
+<td><code>TemasController</code>, <code>PreguntasController</code></td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>CRUD de niveles de conocimiento (Principiante, Novato, Experto) con orden y % mínimo. El jugador no puede jugar un nivel sin aprobar el anterior.</td>
+<td><code>NivelesController</code>, <code>Partida::estaDesbloqueado()</code></td>
+</tr>
+<tr>
+<td>RF-05</td>
+<td>Módulo de premios con imagen, asociado al éxito de un nivel, que suma puntos de bonificación.</td>
+<td><code>PremiosController</code>, <code>Partida::finalizar()</code></td>
+</tr>
+<tr>
+<td>RF-06</td>
+<td>Preguntas de tipo <em>escoger la mejor respuesta</em> o <em>verdadero/falso</em>.</td>
+<td><code>PreguntasController</code>, <code>juego.js</code></td>
+</tr>
+<tr>
+<td>RF-07</td>
+<td>Avatar por jugador: elegir del catálogo, crear uno propio, modificarlo y activarlo/desactivarlo sin borrarlo. CRUD de avatares en el panel.</td>
+<td><code>PerfilController</code>, <code>AvataresController</code></td>
+</tr>
+<tr>
+<td>RF-08</td>
+<td>El jugador ve sus puntos, barras de avance en % por tema y nivel, el avance de otros jugadores y su posición en temas comunes.</td>
+<td><code>JuegoController::panel/ranking</code></td>
+</tr>
+<tr>
+<td>RF-09</td>
+<td>Preguntas alineadas al tema y al nivel de conocimiento.</td>
+<td>tabla <code>preguntas</code> (tema_id, nivel_id)</td>
+</tr>
+<tr>
+<td>RF-10</td>
+<td>Acceso a un set de preguntas mediante código QR.</td>
+<td><code>Admin/QrController</code>, <code>JuegoController::qr</code></td>
+</tr>
+<tr>
+<td>RF-11</td>
+<td>Conexión mediante una clase con patrón Singleton.</td>
+<td><code>Core/Conexion</code></td>
+</tr>
+<tr>
+<td>RF-12</td>
+<td>Control de errores que en desarrollo muestra todos los errores.</td>
+<td><code>Core/ManejadorErrores</code></td>
+</tr>
+<tr>
+<td>RF-13</td>
+<td>Clase para sanitizar y validar datos.</td>
+<td><code>Core/Validador</code></td>
+</tr>
+<tr>
+<td>RF-14</td>
+<td>Uso de interfaces.</td>
+<td><code>Interfaces/CrudInterface</code>, <code>Interfaces/ExportadorInterface</code></td>
+</tr>
+<tr>
+<td>RF-15</td>
+<td>Reporte de jugadores: temas, % de avance por tema-nivel, tiempo de respuesta, tiempo entre niveles, total de jugadores, total de partidas, promedio de puntuación, categoría popular y distribución por nivel. Exportación a Excel.</td>
+<td><code>ReportesController</code>, <code>Models/Reporte</code>, <code>ExportadorXlsx</code></td>
+</tr>
+<tr>
+<td>RF-16</td>
+<td>Imagen animada distinta según los aciertos (5/5, 4/5, 3/5, 2/5, 1/5, 0/5) y sonido.</td>
+<td><code>JuegoController::escena()</code>, <code>assets/img/resultado_*.svg</code>, <code>sonidos.js</code></td>
+</tr>
+<tr>
+<td>RF-17</td>
+<td>Página pública con información del software, contactos, noticias e importancia de las trivias para capacitación.</td>
+<td><code>InicioController</code>, <code>NoticiasController</code></td>
+</tr>
+<tr>
+<td>RF-18</td>
+<td>Calificación del tema o la aplicación (medio, regular, mucho, bastante) con comentario y sugerencia de nuevo tema.</td>
+<td><code>PerfilController::calificar</code></td>
+</tr>
+<tr>
+<td>RF-19</td>
+<td>Página pública de registro; el jugador entra, elige tema y los niveles se muestran conforme avanza, o entra por QR.</td>
+<td><code>JugadorAuthController</code>, <code>jugador/tema.php</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-4-requisitos-no-funcionales">4. Requisitos no funcionales</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Categoría</th>
+<th>Requisito</th>
+<th>Cómo se cumple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RNF-01</td>
+<td><strong>Disponibilidad</strong></td>
+<td>El sistema debe estar disponible 99 % del horario de capacitación (lunes a sábado, 7:00–22:00).</td>
+<td>Arquitectura sin dependencias externas: todas las librerías están en <code>public/assets/vendor</code>, por lo que funciona sin Internet en la red local. Backup diario del archivo SQL.</td>
+</tr>
+<tr>
+<td>RNF-02</td>
+<td><strong>Disponibilidad</strong></td>
+<td>Ante la caída de la base de datos, el sistema muestra un mensaje claro en lugar de una pantalla en blanco.</td>
+<td><code>Conexion</code> lanza una excepción descriptiva capturada por <code>ManejadorErrores</code>.</td>
+</tr>
+<tr>
+<td>RNF-03</td>
+<td><strong>Rendimiento</strong></td>
+<td>Cada página debe responder en menos de 2 s con 50 usuarios concurrentes en red local.</td>
+<td>Consultas con índices (<code>idx_preg_tema_nivel</code>, <code>idx_part_jug_tema</code>), una sola conexión PDO por petición (Singleton).</td>
+</tr>
+<tr>
+<td>RNF-04</td>
+<td><strong>Rendimiento</strong></td>
+<td>La corrección de una respuesta debe mostrarse en menos de 500 ms.</td>
+<td>Respuesta vía <code>fetch</code> (AJAX) con JSON pequeño; sin recargar la página.</td>
+</tr>
+<tr>
+<td>RNF-05</td>
+<td><strong>Seguridad</strong></td>
+<td>Contraseñas cifradas; protección contra inyección SQL, XSS y CSRF.</td>
+<td><code>password_hash</code>/<code>password_verify</code>, sentencias preparadas, <code>htmlspecialchars</code> en todas las vistas (<code>e()</code>), token CSRF en todo POST.</td>
+</tr>
+<tr>
+<td>RNF-06</td>
+<td><strong>Seguridad</strong></td>
+<td>Control de acceso por rol (administrativo / operativo / jugador).</td>
+<td><code>requiereUsuario(['admin'])</code>, <code>requiereJugador()</code>.</td>
+</tr>
+<tr>
+<td>RNF-07</td>
+<td><strong>Seguridad</strong></td>
+<td>La respuesta correcta nunca se envía al navegador antes de responder.</td>
+<td><code>apiPreguntas</code> no incluye <code>es_correcta</code>; se valida en el servidor.</td>
+</tr>
+<tr>
+<td>RNF-08</td>
+<td><strong>Usabilidad</strong></td>
+<td>Interfaz responsiva, en español, con retroalimentación inmediata.</td>
+<td>Bootstrap 5 + CSS propio, alertas flotantes, validación con mensajes por campo.</td>
+</tr>
+<tr>
+<td>RNF-09</td>
+<td><strong>Mantenibilidad</strong></td>
+<td>Código organizado en MVC, con nombres en español y comentarios.</td>
+<td>Carpetas <code>Core</code>, <code>Models</code>, <code>Controllers</code>, <code>Views</code>, <code>Interfaces</code>.</td>
+</tr>
+<tr>
+<td>RNF-10</td>
+<td><strong>Portabilidad</strong></td>
+<td>Funcionar en Windows, macOS y Linux con XAMPP, sin Composer ni <code>mod_rewrite</code>.</td>
+<td>Autoload propio, rutas <code>index.php?r=...</code>, URL base detectada automáticamente.</td>
+</tr>
+<tr>
+<td>RNF-11</td>
+<td><strong>Accesibilidad</strong></td>
+<td>Botón para silenciar sonidos y respeto a «reducir movimiento» del sistema operativo.</td>
+<td><code>#btnSonido</code>, <code>@media (prefers-reduced-motion)</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.1 Requisitos de rendimiento</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiempo de carga de la página pública</td>
+<td>&lt; 2 s en red local</td>
+</tr>
+<tr>
+<td>Tiempo de respuesta de la API de juego (<code>jugar/api/*</code>)</td>
+<td>&lt; 500 ms</td>
+</tr>
+<tr>
+<td>Usuarios concurrentes soportados (equipo recomendado)</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Preguntas por partida</td>
+<td>5 (configurable en <code>config.php</code>)</td>
+</tr>
+<tr>
+<td>Tamaño máximo de imagen subida</td>
+<td>2 MB premios, 1 MB avatares</td>
+</tr>
+<tr>
+<td>Generación del reporte Excel</td>
+<td>&lt; 3 s con 1 000 jugadores</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 Requisitos lógicos de la base de datos</h3>
+<ul>
+<li>Motor <strong>InnoDB</strong> con integridad referencial (llaves foráneas con <code>ON DELETE CASCADE / SET NULL / RESTRICT</code> según el caso) y juego de caracteres <code>utf8mb4</code>.</li>
+<li><code>usuarios.cedula</code>, <code>usuarios.correo</code>, <code>jugadores.alias</code>, <code>jugadores.correo</code>, <code>temas.nombre</code>, <code>niveles.orden</code> y <code>qr_sets.codigo</code> son <strong>únicos</strong>.</li>
+<li>Un premio por cada combinación <strong>tema + nivel</strong> (<code>uq_premio_tema_nivel</code>); un jugador recibe cada premio una sola vez (<code>uq_jug_premio</code>).</li>
+<li>Una pregunta se responde una sola vez por partida (<code>uq_resp</code>).</li>
+<li>Las respuestas guardan el <strong>tiempo en milisegundos</strong>; las partidas guardan inicio, fin y duración para calcular tiempos entre niveles.</li>
+<li>Borrado lógico mediante campos <code>activo</code> en usuarios, jugadores, avatares, temas, preguntas, premios y retos QR.</li>
+</ul>
+<h3>4.3 Restricciones de diseño</h3>
+<ul>
+<li>Lenguaje PHP <strong>sin framework</strong> y patrón <strong>MVC</strong> obligatorio.</li>
+<li>La conexión a la base de datos <strong>solo</strong> se obtiene con <code>Conexion::obtenerInstancia()</code> (Singleton).</li>
+<li>Toda entrada del usuario pasa por la clase <code>Validador</code> antes de llegar a un modelo.</li>
+<li>Los modelos implementan <code>CrudInterface</code>; los exportadores implementan <code>ExportadorInterface</code>.</li>
+<li>Debe usarse CSS propio (no solo el de Bootstrap) y jQuery DataTables en los listados.</li>
+<li>Las rutas se resuelven mediante un <strong>Front Controller</strong> (<code>public/index.php</code>), sin reescritura de URL.</li>
+</ul>
+<h3>4.4 Atributos del sistema</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Atributo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiabilidad</td>
+<td>Transacciones en operaciones compuestas (guardar pregunta con opciones, finalizar partida y otorgar premio).</td>
+</tr>
+<tr>
+<td>Escalabilidad</td>
+<td>Agregar un tema o un nivel no requiere cambiar código: se hace desde el panel.</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td>Ver RNF-05 a RNF-07; carpetas internas protegidas con <code>.htaccess</code> (<code>Require all denied</code>).</td>
+</tr>
+<tr>
+<td>Trazabilidad</td>
+<td>Bitácora de errores en <code>storage/logs/errores.log</code>, visible en <em>Admin → Bitácora de errores</em>.</td>
+</tr>
+<tr>
+<td>Motivación (gamificación)</td>
+<td>Puntos con bono por rapidez, insignias, ranking, imágenes animadas, sonidos y confeti.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-5-modelado-funcional">5. Modelado funcional</h2>
+<h3>5.1 Diagrama de casos de uso</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">flowchart LR
+  V([&quot;👤 Visitante&quot;])
+  J([&quot;🎮 Jugador&quot;])
+  O([&quot;🛠 Usuario operativo&quot;])
+  A([&quot;🔑 Usuario administrativo&quot;])
+
+  subgraph Sistema[&quot;Sistema de Trivias TriviaLab&quot;]
+    CU01([&quot;CU-01 Consultar página pública&quot;])
+    CU02([&quot;CU-02 Enviar mensaje de contacto&quot;])
+    CU03([&quot;CU-03 Registrarse como jugador&quot;])
+    CU04([&quot;CU-04 Iniciar sesión (jugador)&quot;])
+    CU05([&quot;CU-05 Jugar partida por tema y nivel&quot;])
+    CU06([&quot;CU-06 Acceder a reto por QR&quot;])
+    CU07([&quot;CU-07 Ver puntos, avance y ranking&quot;])
+    CU08([&quot;CU-08 Gestionar mi avatar&quot;])
+    CU09([&quot;CU-09 Calificar tema o aplicación&quot;])
+    CU10([&quot;CU-10 Iniciar sesión (panel)&quot;])
+    CU11([&quot;CU-11 Gestionar temas y niveles&quot;])
+    CU12([&quot;CU-12 Gestionar preguntas&quot;])
+    CU13([&quot;CU-13 Gestionar premios y avatares&quot;])
+    CU14([&quot;CU-14 Gestionar retos QR y noticias&quot;])
+    CU15([&quot;CU-15 Consultar y exportar reportes&quot;])
+    CU16([&quot;CU-16 Registrar / modificar / consultar usuarios&quot;])
+    CU17([&quot;CU-17 Consultar bitácora de errores&quot;])
+  end
+
+  V --- CU01 &amp; CU02 &amp; CU03
+  J --- CU04 &amp; CU05 &amp; CU06 &amp; CU07 &amp; CU08 &amp; CU09
+  O --- CU10 &amp; CU11 &amp; CU12 &amp; CU13 &amp; CU14 &amp; CU15
+  A --- CU16 &amp; CU17
+  A -. &quot;hereda de&quot; .-&gt; O
+  J -. &quot;hereda de&quot; .-&gt; V
+  CU05 -. &quot;«include» validar nivel desbloqueado&quot; .-&gt; CU05b([&quot;Verificar desbloqueo&quot;])
+  CU06 -. &quot;«include»&quot; .-&gt; CU05
+  CU05 -. &quot;«extend» al aprobar&quot; .-&gt; CU05c([&quot;Otorgar premio&quot;])
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>5.2 Descripción textual de los casos de uso principales</h3>
+<h4>CU-05 Jugar partida por tema y nivel</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Jugador</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>El jugador inició sesión. El nivel elegido está desbloqueado (es el primero o aprobó el anterior). Existen preguntas activas para el tema y nivel.</td>
+</tr>
+<tr>
+<td>Postcondiciones</td>
+<td>Se registran la partida y sus respuestas con tiempos; se suman puntos; si aprueba por primera vez se otorga el premio y se desbloquea el siguiente nivel.</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. El jugador elige un tema en su panel. 2. El sistema muestra los niveles con su estado (aprobado, disponible, bloqueado). 3. El jugador pulsa <strong>Jugar</strong> en un nivel disponible. 4. El sistema verifica el desbloqueo, selecciona 5 preguntas aleatorias y crea la partida. 5. El sistema muestra una pregunta con temporizador. 6. El jugador elige una opción. 7. El sistema corrige, guarda la respuesta con su tiempo, reproduce un sonido y muestra la explicación. 8. Se repiten los pasos 5–7 hasta terminar. 9. El sistema calcula aciertos, %, puntaje y aprobación. 10. Muestra la imagen animada según los aciertos, el premio (si lo hay) y el repaso de respuestas.</td>
+</tr>
+<tr>
+<td>Flujos alternos</td>
+<td><strong>4a.</strong> Nivel bloqueado → mensaje «Primero debes aprobar el nivel X» y regresa al tema. <strong>4b.</strong> No hay preguntas → aviso. <strong>6a.</strong> Se agota el tiempo → la respuesta se registra como incorrecta. <strong>9a.</strong> No alcanza el % mínimo → se invita a reintentar.</td>
+</tr>
+<tr>
+<td>Reglas de negocio</td>
+<td>Puntos = puntos de la pregunta + bono por rapidez (hasta 50 %). Aprobado si % ≥ <code>niveles.puntaje_minimo</code>. Cada premio se otorga una sola vez.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>CU-06 Acceder a reto por QR</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Jugador (o visitante que luego inicia sesión)</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Un usuario creó un reto QR activo.</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. El jugador escanea el código. 2. El navegador abre <code>index.php?r=qr&amp;c=CODIGO</code>. 3. Si no tiene sesión, el sistema pide iniciar sesión o registrarse y luego regresa al reto. 4. El sistema muestra el nombre, tema, nivel y número de preguntas. 5. El jugador pulsa <strong>Comenzar reto</strong> y se ejecuta CU-05 con las preguntas del set.</td>
+</tr>
+<tr>
+<td>Flujos alternos</td>
+<td><strong>2a.</strong> Código inexistente o inactivo → página 404. <strong>4a.</strong> Nivel del reto bloqueado → aviso con enlace al tema.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>CU-10 Iniciar sesión en el panel administrativo</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Usuario administrativo u operativo</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. El usuario abre <code>admin/login</code>. 2. Escribe correo y contraseña. 3. El sistema sanitiza y valida. 4. Verifica la contraseña con <code>password_verify</code>. 5. Verifica que el usuario esté activo. 6. Regenera la sesión, registra el último acceso y muestra el dashboard.</td>
+</tr>
+<tr>
+<td>Flujos alternos (control de errores)</td>
+<td><strong>3a.</strong> Campos vacíos o correo inválido → mensaje bajo el campo. <strong>4a.</strong> Credenciales incorrectas → «Correo o contraseña incorrectos. Te quedan N intento(s)». <strong>4b.</strong> 5 intentos fallidos → bloqueo de 5 minutos. <strong>5a.</strong> Usuario desactivado → aviso. <strong>CSRF</strong> inválido → página 419.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>CU-16 Registrar, modificar y consultar usuarios</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Usuario administrativo</td>
+</tr>
+<tr>
+<td>Precondiciones</td>
+<td>Sesión iniciada con rol <code>admin</code>.</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. Abre <em>Usuarios</em> (tabla con DataTables: buscar, ordenar, paginar). 2. Pulsa <strong>Registrar usuario</strong>. 3. Llena cédula, nombre, correo, rol y contraseña. 4. El sistema valida formato de cédula panameña, correo único, contraseña segura. 5. Guarda y muestra el listado.</td>
+</tr>
+<tr>
+<td>Modificar</td>
+<td>El formulario muestra la cédula <strong>bloqueada</strong>. Si alguien manipula el HTML para enviar otra cédula, el servidor responde 422 y <code>Usuario::actualizar()</code> descarta el campo.</td>
+</tr>
+<tr>
+<td>Consultar</td>
+<td>Ficha con todos los datos, fechas de registro, actualización y último acceso.</td>
+</tr>
+<tr>
+<td>Reglas</td>
+<td>Un administrador no puede desactivarse ni quitarse el rol a sí mismo.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>CU-12 Gestionar preguntas</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Usuario operativo o administrativo</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. Filtra por tema y nivel. 2. Pulsa <strong>Nueva pregunta</strong>. 3. Elige tema, nivel y tipo. 4. Si es opción múltiple escribe de 2 a 6 opciones y marca la correcta; si es V/F marca verdadera o falsa. 5. Define explicación, puntos y tiempo límite. 6. El sistema valida (una sola correcta, sin opciones repetidas) y guarda pregunta + opciones en una transacción.</td>
+</tr>
+<tr>
+<td>Alternos</td>
+<td>Activar/desactivar sin borrar; eliminar (solo administrativo).</td>
+</tr>
+</tbody>
+</table></div>
+<h4>CU-15 Consultar y exportar reportes</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actor principal</td>
+<td>Usuario operativo o administrativo</td>
+</tr>
+<tr>
+<td>Flujo básico</td>
+<td>1. Abre <em>Reportes</em>. 2. El sistema muestra indicadores (total de jugadores, total de partidas, promedio de puntuación, categoría popular, tiempo promedio de respuesta), la distribución de jugadores por nivel y la tabla de avance por jugador–tema con tiempos entre niveles. 3. Pulsa <strong>Descargar reporte en Excel</strong>. 4. El sistema genera un <code>.xlsx</code> con las hojas <em>Resumen</em>, <em>Avance por jugador</em>, <em>Tiempos entre niveles</em> y <em>Jugadores</em>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-6-modelo-estructural">6. Modelo estructural</h2>
+<h3>6.1 Diagrama de clases del negocio (con relaciones y multiplicidades)</h3>
+<p>Cada clase corresponde a una entidad del dominio; las asociaciones reflejan exactamente las llaves foráneas del script SQL. Para que se lea con claridad se presenta en dos partes que comparten las clases <code>Jugador</code>, <code>Tema</code>, <code>Nivel</code> y <code>Pregunta</code>.</p>
+<h4>6.1.a Núcleo del juego</h4>
+<figure class="dia"><div class="scroll"><pre class="mermaid">classDiagram
+  direction TB
+  class Tema {
+    +int id
+    +string nombre
+    +string descripcion
+    +string icono
+    +string color
+    +bool activo
+  }
+  class Nivel {
+    +int id
+    +string nombre
+    +int orden
+    +int puntaje_minimo
+  }
+  class Pregunta {
+    +int id
+    +string tipo
+    +string enunciado
+    +string explicacion
+    +int puntos
+    +int tiempo_limite
+    +bool activo
+  }
+  class Opcion {
+    +int id
+    +string texto
+    +bool es_correcta
+  }
+  class Jugador {
+    +int id
+    +string nombre
+    +string alias
+    +string correo
+    +int puntos_totales
+    +bool activo
+    +sumarPuntos(puntos)
+  }
+  class Partida {
+    +int id
+    +int total_preguntas
+    +int correctas
+    +int puntaje
+    +decimal porcentaje
+    +bool aprobada
+    +string estado
+    +datetime inicio
+    +datetime fin
+    +int duracion_seg
+    +finalizar()
+  }
+  class Respuesta {
+    +int id
+    +bool es_correcta
+    +int puntos
+    +int tiempo_ms
+  }
+  class Premio {
+    +int id
+    +string nombre
+    +string imagen
+    +int puntos_bonus
+    +bool activo
+  }
+  class JugadorPremio {
+    +datetime obtenido_en
+  }
+
+  Tema &quot;1&quot; *-- &quot;0..*&quot; Pregunta : contiene
+  Nivel &quot;1&quot; -- &quot;0..*&quot; Pregunta : clasifica
+  Pregunta &quot;1&quot; *-- &quot;2..6&quot; Opcion : tiene
+  Jugador &quot;1&quot; *-- &quot;0..*&quot; Partida : juega
+  Tema &quot;1&quot; -- &quot;0..*&quot; Partida : de
+  Nivel &quot;1&quot; -- &quot;0..*&quot; Partida : en
+  Partida &quot;1&quot; *-- &quot;1..*&quot; Respuesta : registra
+  Pregunta &quot;1&quot; -- &quot;0..*&quot; Respuesta : respondida en
+  Opcion &quot;0..1&quot; -- &quot;0..*&quot; Respuesta : elegida
+  Tema &quot;1&quot; -- &quot;0..*&quot; Premio : recompensa
+  Nivel &quot;1&quot; -- &quot;0..*&quot; Premio : al aprobar
+  Jugador &quot;1&quot; -- &quot;0..*&quot; JugadorPremio : obtiene
+  Premio &quot;1&quot; -- &quot;0..*&quot; JugadorPremio : otorgado
+  Partida &quot;0..1&quot; -- &quot;0..1&quot; JugadorPremio : origina
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h4>6.1.b Usuarios, contenido y participación</h4>
+<figure class="dia"><div class="scroll"><pre class="mermaid">classDiagram
+  direction LR
+  class Usuario {
+    +int id
+    +string cedula
+    +string nombre
+    +string correo
+    +string rol
+    +bool activo
+    +datetime ultimo_acceso
+  }
+  class Jugador {
+    +int id
+    +string alias
+  }
+  class Avatar {
+    +int id
+    +string nombre
+    +string imagen
+    +bool activo
+  }
+  class QrSet {
+    +int id
+    +string codigo
+    +string nombre
+    +bool activo
+  }
+  class Pregunta {
+    +int id
+  }
+  class Partida {
+    +int id
+  }
+  class Tema {
+    +int id
+  }
+  class Nivel {
+    +int id
+  }
+  class Calificacion {
+    +int id
+    +string valoracion
+    +string comentario
+    +string sugerencia_tema
+  }
+  class Noticia {
+    +int id
+    +string titulo
+    +string resumen
+    +string contenido
+    +bool publicada
+  }
+  class Contacto {
+    +int id
+    +string nombre
+    +string correo
+    +string asunto
+    +string mensaje
+    +bool leido
+  }
+
+  Usuario &quot;0..1&quot; -- &quot;0..*&quot; Pregunta : registra
+  Usuario &quot;0..1&quot; -- &quot;0..*&quot; QrSet : crea
+  QrSet &quot;0..*&quot; o-- &quot;1..*&quot; Pregunta : agrupa
+  Tema &quot;1&quot; -- &quot;0..*&quot; QrSet : de
+  Nivel &quot;1&quot; -- &quot;0..*&quot; QrSet : de
+  QrSet &quot;0..1&quot; -- &quot;0..*&quot; Partida : inicia
+  Jugador &quot;0..*&quot; --&gt; &quot;0..1&quot; Avatar : usa
+  Jugador &quot;1&quot; *-- &quot;0..*&quot; Avatar : sube propios
+  Jugador &quot;1&quot; -- &quot;0..*&quot; Calificacion : califica
+  Tema &quot;0..1&quot; -- &quot;0..*&quot; Calificacion : calificado
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><code>Noticia</code> y <code>Contacto</code> son entidades independientes de la página pública (no tienen llaves foráneas).</p>
+<p><strong>Lectura del diagrama:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Relación</th>
+<th>Tipo</th>
+<th>Multiplicidad</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tema – Pregunta</td>
+<td>Composición</td>
+<td>1 a 0..*</td>
+<td>Si se elimina el tema, se eliminan sus preguntas (<code>ON DELETE CASCADE</code>).</td>
+</tr>
+<tr>
+<td>Pregunta – Opción</td>
+<td>Composición</td>
+<td>1 a 2..6</td>
+<td>Una pregunta tiene entre 2 y 6 opciones (V/F siempre 2).</td>
+</tr>
+<tr>
+<td>Partida – Respuesta</td>
+<td>Composición</td>
+<td>1 a 1..*</td>
+<td>Las respuestas no existen sin su partida.</td>
+</tr>
+<tr>
+<td>QrSet – Pregunta</td>
+<td>Agregación</td>
+<td>0..<em> a 1..</em></td>
+<td>Un set agrupa preguntas existentes; borrar el set no borra las preguntas.</td>
+</tr>
+<tr>
+<td>Jugador – Premio</td>
+<td>Muchos a muchos</td>
+<td>vía <code>JugadorPremio</code></td>
+<td>Cada jugador gana cada premio una sola vez.</td>
+</tr>
+<tr>
+<td>Jugador – Avatar</td>
+<td>Asociación dirigida</td>
+<td>0..* a 0..1</td>
+<td>Muchos jugadores pueden usar el mismo avatar del catálogo.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 Diagrama de clases de la arquitectura (MVC, Singleton e Interfaces)</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">classDiagram
+  direction TB
+  class CrudInterface {
+    &lt;&lt;interface&gt;&gt;
+    +listar() array
+    +obtener(int id) array
+    +crear(array datos) int
+    +actualizar(int id, array datos) bool
+    +eliminar(int id) bool
+  }
+  class ExportadorInterface {
+    &lt;&lt;interface&gt;&gt;
+    +exportar(string nombre, array hojas) void
+  }
+  class Conexion {
+    &lt;&lt;Singleton&gt;&gt;
+    -Conexion instancia$
+    -PDO pdo
+    -__construct()
+    -__clone()
+    +obtenerInstancia()$ Conexion
+    +pdo() PDO
+  }
+  class Modelo {
+    &lt;&lt;abstract&gt;&gt;
+    #string tabla
+    #array campos
+    #PDO db
+    +listar() array
+    +obtener(id) array
+    +crear(datos) int
+    +actualizar(id, datos) bool
+    +eliminar(id) bool
+    #consultar(sql, params) array
+    +transaccion(callable) mixed
+  }
+  class Partida {
+    +progreso(jugadorId) array
+    +estaDesbloqueado(jugador, tema, nivel) bool
+    +iniciar(...) array
+    +responder(...) array
+    +finalizar(partida) array
+  }
+  class Usuario {
+    +actualizar(id, datos) bool «descarta cédula»
+    +porCorreo(correo) array
+  }
+  class OtrosModelos {
+    Tema, Nivel, Pregunta, Premio,
+    Avatar, Jugador, QrSet,
+    Calificacion, Noticia, Contacto
+  }
+  class Reporte {
+    +indicadores() array
+    +distribucionPorNivel() array
+    +avanceJugadores() array
+  }
+  class ExportadorXlsx
+  class ExportadorCsv
+  class Validador {
+    -array errores
+    +texto(v)$ string
+    +correo(v)$ string
+    +entero(v)$ int
+    +sanitizar(tipos) array
+    +validar(datos, reglas) bool
+    +validarImagen(archivo) string
+    +errores() array
+  }
+  class ManejadorErrores {
+    +registrar(bool desarrollo)$
+    +manejarExcepcion(Throwable e)$
+    +log(Throwable e)$
+  }
+  class Router {
+    -array rutas
+    +despachar(ruta, metodo)
+  }
+  class Controlador {
+    &lt;&lt;abstract&gt;&gt;
+    #vista(nombre, datos, layout)
+    #redirigir(ruta)
+    #json(datos)
+    #requiereUsuario(roles) array
+    #requiereJugador() array
+  }
+  class Controladores {
+    InicioController, JugadorAuthController,
+    JuegoController, PerfilController,
+    Admin: Auth, Dashboard, Usuarios, Temas,
+    Niveles, Preguntas, Premios, Avatares,
+    Qr, Noticias, Reportes, Sistema
+  }
+  class App {
+    +iniciar()$
+    +config(clave)$ mixed
+  }
+
+  CrudInterface &lt;|.. Modelo : implementa
+  Modelo &lt;|-- Partida
+  Modelo &lt;|-- Usuario
+  Modelo &lt;|-- OtrosModelos
+  ExportadorInterface &lt;|.. ExportadorXlsx : implementa
+  ExportadorInterface &lt;|.. ExportadorCsv : implementa
+  ExportadorXlsx ..&gt; ExportadorCsv : respaldo sin zip
+  Modelo --&gt; Conexion : obtenerInstancia()
+  Reporte --&gt; Conexion : obtenerInstancia()
+  Validador ..&gt; Conexion : reglas unico/existe
+  Controlador &lt;|-- Controladores
+  Controladores ..&gt; Validador : sanitiza y valida
+  Controladores ..&gt; Modelo : usa
+  Controladores ..&gt; ExportadorInterface : exporta
+  App --&gt; ManejadorErrores : registra
+  App --&gt; Router : despacha
+  Router ..&gt; Controladores : invoca acción
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>6.3 Diagrama de componentes</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">flowchart TB
+  subgraph Cliente[&quot;🖥 Navegador del cliente&quot;]
+    UI[&quot;Vistas HTML + CSS propio&lt;br/&gt;Bootstrap 5&quot;]
+    JS[&quot;app.js · juego.js · sonidos.js&lt;br/&gt;jQuery DataTables · Chart.js · qrcodejs · confetti&quot;]
+  end
+
+  subgraph Servidor[&quot;🗄 Servidor Apache + PHP 8 (XAMPP)&quot;]
+    FC[&quot;public/index.php&lt;br/&gt;Front Controller&quot;]
+    subgraph Core[&quot;app/Core&quot;]
+      APP[&quot;App&quot;] --&gt; ERR[&quot;ManejadorErrores&quot;]
+      APP --&gt; RT[&quot;Router + Csrf + Sesion&quot;]
+      VAL[&quot;Validador&quot;]
+      CNX[&quot;Conexion «Singleton»&quot;]
+      EXP[&quot;ExportadorXlsx / Csv&quot;]
+    end
+    subgraph C[&quot;app/Controllers&quot;]
+      CP[&quot;Públicos y Jugador&quot;]
+      CA[&quot;Admin&quot;]
+    end
+    subgraph M[&quot;app/Models (CrudInterface)&quot;]
+      MOD[&quot;Modelos de dominio&quot;]
+      REP[&quot;Reporte&quot;]
+    end
+    subgraph V[&quot;app/Views&quot;]
+      LAY[&quot;layouts: publico · jugador · admin&quot;]
+      VIS[&quot;vistas por módulo&quot;]
+    end
+    LOG[(&quot;storage/logs/errores.log&quot;)]
+    UP[(&quot;public/uploads&lt;br/&gt;avatares · premios&quot;)]
+  end
+
+  DB[(&quot;MySQL / MariaDB&lt;br/&gt;trivias_db&quot;)]
+
+  UI -- &quot;HTTP GET/POST&quot; --&gt; FC
+  JS -- &quot;fetch JSON (jugar/api/*)&quot; --&gt; FC
+  FC --&gt; APP
+  RT --&gt; CP &amp; CA
+  CP &amp; CA --&gt; VAL
+  CP &amp; CA --&gt; MOD
+  CA --&gt; REP &amp; EXP
+  MOD &amp; REP --&gt; CNX
+  CNX -- &quot;PDO&quot; --&gt; DB
+  CP &amp; CA --&gt; V
+  ERR --&gt; LOG
+  CA &amp; CP --&gt; UP
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>6.4 Estructura de carpetas</h3>
+<pre><code class="language-text">sistema-trivias/
+├── app/
+│   ├── Controllers/            # Controladores públicos, de jugador y Admin/
+│   ├── Core/                   # App, Router, Conexion (Singleton), Validador, ManejadorErrores, Exportadores
+│   ├── Interfaces/             # CrudInterface, ExportadorInterface
+│   ├── Models/                 # Modelo (abstracto) + modelos de dominio + Reporte
+│   └── Views/                  # layouts/, partials/, publico/, jugador/, admin/, errores/
+├── config/config.php           # Datos de conexión y parámetros
+├── database/trivias_db.sql     # Script completo + datos de ejemplo (backup)
+├── docs/                       # Esta documentación
+├── public/                     # Raíz web: index.php, assets/ (css, js, img, vendor), uploads/
+├── routes/web.php              # Tabla de rutas
+└── storage/logs/               # Bitácora de errores
+</code></pre>
+<hr />
+<h2 id="sec-7-modelo-dinamico">7. Modelo dinámico</h2>
+<h3>7.1 Diagrama de actividades — Jugar una partida</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">flowchart TD
+  I((Inicio)) --&gt; A[Jugador elige tema]
+  A --&gt; B{¿Nivel desbloqueado?}
+  B -- No --&gt; B1[Mostrar «aprueba el nivel anterior»] --&gt; A
+  B -- Sí --&gt; C{¿Hay preguntas activas?}
+  C -- No --&gt; C1[Mostrar aviso] --&gt; A
+  C -- Sí --&gt; D[Crear partida y elegir 5 preguntas al azar]
+  D --&gt; E[Mostrar pregunta e iniciar temporizador]
+  E --&gt; F{¿Respondió antes de 0 s?}
+  F -- No --&gt; G1[Registrar como incorrecta · tiempo agotado]
+  F -- Sí --&gt; G{¿Opción correcta?}
+  G -- Sí --&gt; H1[Sumar puntos + bono por rapidez · sonido de acierto]
+  G -- No --&gt; H2[Marcar correcta · sonido de error]
+  G1 &amp; H1 &amp; H2 --&gt; J[Guardar respuesta con tiempo_ms y mostrar explicación]
+  J --&gt; K{¿Quedan preguntas?}
+  K -- Sí --&gt; E
+  K -- No --&gt; L[Calcular aciertos, %, puntaje y duración]
+  L --&gt; M{¿% ≥ mínimo del nivel?}
+  M -- No --&gt; N1[Partida reprobada]
+  M -- Sí --&gt; N2{¿Primera vez que aprueba?}
+  N2 -- Sí --&gt; N3[Otorgar premio + puntos bonus · desbloquear siguiente nivel]
+  N2 -- No --&gt; N4[Partida aprobada]
+  N1 &amp; N3 &amp; N4 --&gt; O[Mostrar imagen animada según aciertos, sonido y repaso]
+  O --&gt; Z((Fin))
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>7.2 Diagrama de actividades — Registrar una pregunta</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">flowchart TD
+  I((Inicio)) --&gt; A[Operativo abre «Nueva pregunta»]
+  A --&gt; B[Elige tema, nivel y tipo]
+  B --&gt; C{Tipo}
+  C -- Opción múltiple --&gt; D1[Escribe 2 a 6 opciones y marca la correcta]
+  C -- Verdadero/Falso --&gt; D2[Marca verdadera o falsa]
+  D1 &amp; D2 --&gt; E[Escribe explicación, puntos y tiempo]
+  E --&gt; F[Enviar formulario]
+  F --&gt; G[Validador: sanitiza y valida]
+  G --&gt; H{¿Datos válidos?}
+  H -- No --&gt; H1[Regresa con errores por campo y datos anteriores] --&gt; B
+  H -- Sí --&gt; J[Transacción: guarda pregunta + opciones]
+  J --&gt; K[Mensaje de éxito y listado filtrado]
+  K --&gt; Z((Fin))
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>7.3 Diagramas de estados</h3>
+<p><strong>Partida</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; EnCurso : iniciar() [nivel desbloqueado]
+  EnCurso --&gt; EnCurso : responder() [quedan preguntas]
+  EnCurso --&gt; Finalizada : finalizar()
+  EnCurso --&gt; Abandonada : inicia otra partida sin terminar
+  state Finalizada {
+    [*] --&gt; Evaluando
+    Evaluando --&gt; Aprobada : % ≥ puntaje_minimo
+    Evaluando --&gt; Reprobada : % &lt; puntaje_minimo
+    Aprobada --&gt; PremioOtorgado : primera aprobación
+  }
+  Finalizada --&gt; [*]
+  Abandonada --&gt; [*]
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><strong>Nivel de un tema para un jugador</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Bloqueado : nivel con orden &gt; 1
+  [*] --&gt; Disponible : nivel Principiante (orden 1)
+  Bloqueado --&gt; Disponible : aprueba el nivel anterior
+  Disponible --&gt; Disponible : partida reprobada
+  Disponible --&gt; Aprobado : partida con % ≥ mínimo
+  Aprobado --&gt; Aprobado : repetir para practicar
+  Aprobado --&gt; [*]
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><strong>Usuario administrativo / Avatar (borrado lógico)</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; Activo : registrar
+  Activo --&gt; Activo : modificar datos (la cédula no cambia)
+  Activo --&gt; Inactivo : desactivar
+  Inactivo --&gt; Activo : activar
+  Inactivo --&gt; Inactivo : no puede iniciar sesión / no se puede elegir
+  note right of Inactivo : El registro permanece en la base de datos
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><strong>Sesión de inicio (control de intentos)</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">stateDiagram-v2
+  [*] --&gt; SinSesion
+  SinSesion --&gt; Autenticado : credenciales correctas y usuario activo
+  SinSesion --&gt; Advertido : credenciales incorrectas (intentos &lt; 5)
+  Advertido --&gt; SinSesion : reintentar
+  Advertido --&gt; Bloqueado : 5 intentos fallidos
+  Bloqueado --&gt; SinSesion : pasan 5 minutos
+  Autenticado --&gt; SinSesion : cerrar sesión
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>7.4 Diagramas de secuencia</h3>
+<p><strong>Inicio de sesión administrativo</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor U as Usuario
+  participant N as Navegador
+  participant F as index.php (Front Controller)
+  participant R as Router / Csrf
+  participant C as AuthController
+  participant V as Validador
+  participant M as Usuario (Modelo)
+  participant S as Conexion «Singleton»
+  participant DB as MySQL
+
+  U-&gt;&gt;N: Escribe correo y contraseña
+  N-&gt;&gt;F: POST ?r=admin/login
+  F-&gt;&gt;R: despachar(&quot;admin/login&quot;,&quot;POST&quot;)
+  R-&gt;&gt;R: Csrf::validar()
+  R-&gt;&gt;C: autenticar()
+  C-&gt;&gt;V: sanitizar() + validar()
+  alt datos inválidos
+    V--&gt;&gt;C: errores
+    C--&gt;&gt;N: redirige con errores por campo
+  else datos válidos
+    C-&gt;&gt;M: porCorreo(correo)
+    M-&gt;&gt;S: obtenerInstancia()-&gt;pdo()
+    S-&gt;&gt;DB: SELECT * FROM usuarios WHERE correo = ?
+    DB--&gt;&gt;M: fila
+    M--&gt;&gt;C: usuario
+    C-&gt;&gt;C: password_verify() y activo
+    alt incorrecto
+      C--&gt;&gt;N: «Te quedan N intentos» / bloqueo
+    else correcto
+      C-&gt;&gt;M: registrarAcceso(id)
+      C--&gt;&gt;N: 302 → admin (dashboard)
+    end
+  end
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><strong>Responder una pregunta (AJAX)</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor J as Jugador
+  participant JS as juego.js
+  participant C as JuegoController
+  participant P as Partida (Modelo)
+  participant Q as Pregunta (Modelo)
+  participant DB as MySQL
+
+  JS-&gt;&gt;C: GET jugar/api/preguntas&amp;id=N
+  C-&gt;&gt;Q: porIds(ids) + opciones()
+  C--&gt;&gt;JS: JSON preguntas SIN la respuesta correcta
+  loop cada pregunta
+    JS-&gt;&gt;J: muestra pregunta y temporizador
+    J-&gt;&gt;JS: elige opción
+    JS-&gt;&gt;C: POST jugar/api/responder (opcion_id, tiempo_ms, _csrf)
+    C-&gt;&gt;C: valida partida, pertenencia y no repetida
+    C-&gt;&gt;P: responder(partida, pregunta, opcion, ms)
+    P-&gt;&gt;DB: INSERT INTO respuestas (...)
+    P--&gt;&gt;C: {correcta, opcion_correcta, puntos, explicacion}
+    C--&gt;&gt;JS: JSON
+    JS-&gt;&gt;J: color verde/rojo + sonido + explicación
+  end
+  JS-&gt;&gt;C: POST jugar/api/finalizar
+  C-&gt;&gt;P: finalizar(partida) «transacción»
+  P-&gt;&gt;DB: UPDATE partidas · UPDATE jugadores (puntos) · INSERT jugador_premios
+  C--&gt;&gt;JS: {redirigir: jugar/resultado}
+  JS-&gt;&gt;J: imagen animada + premio + confeti
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<p><strong>Acceso por QR</strong></p>
+<figure class="dia"><div class="scroll"><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor J as Jugador
+  participant Cam as Cámara del teléfono
+  participant C as JuegoController
+  participant Q as QrSet
+  participant P as Partida
+
+  J-&gt;&gt;Cam: escanea el código
+  Cam-&gt;&gt;C: GET ?r=qr&amp;c=PHPINICIO1
+  C-&gt;&gt;Q: porCodigo(código)
+  alt no existe / inactivo
+    C--&gt;&gt;J: 404
+  else sin sesión
+    C--&gt;&gt;J: guarda destino y redirige a login
+    J-&gt;&gt;C: inicia sesión → vuelve al reto
+  end
+  C-&gt;&gt;P: estaDesbloqueado(jugador, tema, nivel)
+  C--&gt;&gt;J: pantalla del reto
+  J-&gt;&gt;C: POST qr/iniciar
+  C-&gt;&gt;P: iniciar(..., qrSet)
+  C--&gt;&gt;J: redirige a jugar/partida
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<hr />
+<h2 id="sec-8-base-de-datos">8. Base de datos</h2>
+<h3>8.1 Diagrama entidad–relación</h3>
+<figure class="dia"><div class="scroll"><pre class="mermaid">erDiagram
+  USUARIOS ||--o{ PREGUNTAS : &quot;registra&quot;
+  USUARIOS ||--o{ QR_SETS : &quot;crea&quot;
+  TEMAS ||--o{ PREGUNTAS : &quot;contiene&quot;
+  NIVELES ||--o{ PREGUNTAS : &quot;clasifica&quot;
+  PREGUNTAS ||--|{ OPCIONES : &quot;tiene&quot;
+  TEMAS ||--o{ PREMIOS : &quot;recompensa&quot;
+  NIVELES ||--o{ PREMIOS : &quot;al aprobar&quot;
+  JUGADORES ||--o{ JUGADOR_PREMIOS : &quot;obtiene&quot;
+  PREMIOS ||--o{ JUGADOR_PREMIOS : &quot;otorgado&quot;
+  PARTIDAS |o--o| JUGADOR_PREMIOS : &quot;origina&quot;
+  JUGADORES ||--o{ PARTIDAS : &quot;juega&quot;
+  TEMAS ||--o{ PARTIDAS : &quot;de&quot;
+  NIVELES ||--o{ PARTIDAS : &quot;en&quot;
+  QR_SETS |o--o{ PARTIDAS : &quot;inicia&quot;
+  PARTIDAS ||--|{ RESPUESTAS : &quot;registra&quot;
+  PREGUNTAS ||--o{ RESPUESTAS : &quot;respondida&quot;
+  OPCIONES |o--o{ RESPUESTAS : &quot;elegida&quot;
+  TEMAS ||--o{ QR_SETS : &quot;de&quot;
+  NIVELES ||--o{ QR_SETS : &quot;de&quot;
+  QR_SETS ||--|{ QR_SET_PREGUNTAS : &quot;agrupa&quot;
+  PREGUNTAS ||--o{ QR_SET_PREGUNTAS : &quot;incluida&quot;
+  AVATARES |o--o{ JUGADORES : &quot;usado por&quot;
+  JUGADORES |o--o{ AVATARES : &quot;sube&quot;
+  JUGADORES ||--o{ CALIFICACIONES : &quot;califica&quot;
+  TEMAS |o--o{ CALIFICACIONES : &quot;calificado&quot;
+
+  USUARIOS { int id PK
+    varchar cedula UK
+    varchar nombre
+    varchar correo UK
+    varchar password_hash
+    enum rol
+    tinyint activo }
+  JUGADORES { int id PK
+    varchar alias UK
+    varchar correo UK
+    int avatar_id FK
+    int puntos_totales }
+  AVATARES { int id PK
+    varchar imagen
+    tinyint activo
+    int jugador_id FK }
+  TEMAS { int id PK
+    varchar nombre UK
+    varchar color }
+  NIVELES { int id PK
+    varchar nombre UK
+    tinyint orden UK
+    tinyint puntaje_minimo }
+  PREGUNTAS { int id PK
+    int tema_id FK
+    int nivel_id FK
+    enum tipo
+    varchar enunciado
+    smallint puntos
+    smallint tiempo_limite }
+  OPCIONES { int id PK
+    int pregunta_id FK
+    varchar texto
+    tinyint es_correcta }
+  PREMIOS { int id PK
+    int tema_id FK
+    int nivel_id FK
+    varchar imagen
+    smallint puntos_bonus }
+  JUGADOR_PREMIOS { int id PK
+    int jugador_id FK
+    int premio_id FK
+    int partida_id FK }
+  PARTIDAS { int id PK
+    int jugador_id FK
+    int tema_id FK
+    int nivel_id FK
+    int qr_set_id FK
+    tinyint correctas
+    decimal porcentaje
+    tinyint aprobada
+    enum estado
+    int duracion_seg }
+  RESPUESTAS { int id PK
+    int partida_id FK
+    int pregunta_id FK
+    int opcion_id FK
+    tinyint es_correcta
+    int tiempo_ms }
+  QR_SETS { int id PK
+    char codigo UK
+    int tema_id FK
+    int nivel_id FK }
+  QR_SET_PREGUNTAS { int qr_set_id PK
+    int pregunta_id PK }
+  CALIFICACIONES { int id PK
+    int jugador_id FK
+    int tema_id FK
+    enum valoracion
+    varchar sugerencia_tema }
+  NOTICIAS { int id PK
+    varchar titulo
+    tinyint publicada }
+  CONTACTOS { int id PK
+    varchar correo
+    tinyint leido }
+</pre></div><figcaption>Clic en el diagrama para verlo a tamaño completo.</figcaption></figure>
+<h3>8.2 Diseño y persistencia</h3>
+<ul>
+<li><strong>16 tablas</strong> en tercera forma normal; las tablas asociativas <code>jugador_premios</code> y <code>qr_set_preguntas</code> resuelven las relaciones muchos a muchos.</li>
+<li>El progreso del jugador <strong>no se duplica</strong>: se calcula a partir de <code>partidas</code> (un nivel está aprobado si existe una partida con <code>aprobada = 1</code>).</li>
+<li>Los tiempos se guardan en dos granularidades: <code>respuestas.tiempo_ms</code> (cuánto tarda en responder) y <code>partidas.inicio/fin/duracion_seg</code> (de donde se calcula el <strong>tiempo entre un nivel y otro</strong>: diferencia entre la primera aprobación del nivel N y la del nivel N+1).</li>
+<li>El script <code>database/trivias_db.sql</code> es a la vez el <strong>script de creación</strong> y el <strong>backup</strong> con datos de ejemplo: 3 temas, 3 niveles, 63 preguntas, 216 opciones, 9 premios, 12 avatares, 5 jugadores con 17 partidas (distribución: 3 principiantes, 1 novato, 1 experto), 2 retos QR, noticias y calificaciones.</li>
+</ul>
+<h3>8.3 Diccionario de datos</h3>
+<h4>Tabla <code>usuarios</code></h4>
+<p>Usuarios administrativos y operativos del panel.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>cedula</td>
+<td>varchar(20)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Cédula panameña (no editable)</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(100)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>correo</td>
+<td>varchar(120)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Correo electrónico</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>varchar(255)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Contraseña cifrada con password_hash (bcrypt)</td>
+</tr>
+<tr>
+<td>rol</td>
+<td>enum('admin','operativo')</td>
+<td>No</td>
+<td></td>
+<td>'operativo'</td>
+<td>admin = administrativo, operativo = alimenta contenido</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>ultimo_acceso</td>
+<td>datetime</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Fecha del último inicio de sesión</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+<tr>
+<td>actualizado_en</td>
+<td>datetime</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Fecha de la última modificación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>jugadores</code></h4>
+<p>Personas que se registran en la página pública para jugar.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(100)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>alias</td>
+<td>varchar(40)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Nombre de jugador único</td>
+</tr>
+<tr>
+<td>correo</td>
+<td>varchar(120)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Correo electrónico</td>
+</tr>
+<tr>
+<td>password_hash</td>
+<td>varchar(255)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Contraseña cifrada con password_hash (bcrypt)</td>
+</tr>
+<tr>
+<td>avatar_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → avatares.id</td>
+<td></td>
+<td>Avatar elegido</td>
+</tr>
+<tr>
+<td>puntos_totales</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Puntos acumulados (partidas + bonos)</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>ultimo_acceso</td>
+<td>datetime</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Fecha del último inicio de sesión</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>avatares</code></h4>
+<p>Imágenes de perfil: catálogo (jugador_id NULL) o subidas por un jugador. "activo" desactiva sin borrar.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(80)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>imagen</td>
+<td>varchar(255)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Ruta de la imagen dentro de public/</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>jugador_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → jugadores.id</td>
+<td></td>
+<td>Jugador relacionado</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+<tr>
+<td>actualizado_en</td>
+<td>datetime</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Fecha de la última modificación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>temas</code></h4>
+<p>Categorías de trivia (PHP, JavaScript, Laravel, ...).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(80)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>descripcion</td>
+<td>varchar(255)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Descripción</td>
+</tr>
+<tr>
+<td>icono</td>
+<td>varchar(40)</td>
+<td>No</td>
+<td></td>
+<td>'bi-lightbulb'</td>
+<td>Clase de Bootstrap Icons</td>
+</tr>
+<tr>
+<td>color</td>
+<td>varchar(7)</td>
+<td>No</td>
+<td></td>
+<td>'#6C5CE7'</td>
+<td>Color hexadecimal del tema</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>niveles</code></h4>
+<p>Niveles de conocimiento con su orden y % mínimo para aprobar.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(40)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>orden</td>
+<td>tinyint(3) unsigned</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Orden de progresión (1 = básico)</td>
+</tr>
+<tr>
+<td>puntaje_minimo</td>
+<td>tinyint(3) unsigned</td>
+<td>No</td>
+<td></td>
+<td>60</td>
+<td>% de aciertos para aprobar</td>
+</tr>
+<tr>
+<td>descripcion</td>
+<td>varchar(255)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Descripción</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>preguntas</code></h4>
+<p>Preguntas alineadas a un tema y un nivel.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>tema_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → temas.id</td>
+<td></td>
+<td>Tema relacionado</td>
+</tr>
+<tr>
+<td>nivel_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → niveles.id</td>
+<td></td>
+<td>Nivel relacionado</td>
+</tr>
+<tr>
+<td>tipo</td>
+<td>enum('opcion_multiple','verdadero_falso')</td>
+<td>No</td>
+<td></td>
+<td>'opcion_multiple'</td>
+<td>opcion_multiple o verdadero_falso</td>
+</tr>
+<tr>
+<td>enunciado</td>
+<td>varchar(500)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Texto de la pregunta</td>
+</tr>
+<tr>
+<td>explicacion</td>
+<td>varchar(500)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Explicación mostrada tras responder</td>
+</tr>
+<tr>
+<td>puntos</td>
+<td>smallint(5) unsigned</td>
+<td>No</td>
+<td></td>
+<td>10</td>
+<td>Puntos que otorga</td>
+</tr>
+<tr>
+<td>tiempo_limite</td>
+<td>smallint(5) unsigned</td>
+<td>No</td>
+<td></td>
+<td>30</td>
+<td>Segundos para responder</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>creado_por</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → usuarios.id</td>
+<td></td>
+<td>Usuario que lo registró</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>opciones</code></h4>
+<p>Opciones de respuesta de cada pregunta (una correcta).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>pregunta_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → preguntas.id</td>
+<td></td>
+<td>Pregunta relacionada</td>
+</tr>
+<tr>
+<td>texto</td>
+<td>varchar(255)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Texto de la opción</td>
+</tr>
+<tr>
+<td>es_correcta</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>1 si es la respuesta correcta</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>premios</code></h4>
+<p>Insignia con imagen que se otorga al aprobar un nivel de un tema.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>tema_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → temas.id</td>
+<td></td>
+<td>Tema relacionado</td>
+</tr>
+<tr>
+<td>nivel_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → niveles.id</td>
+<td></td>
+<td>Nivel relacionado</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(80)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>descripcion</td>
+<td>varchar(255)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Descripción</td>
+</tr>
+<tr>
+<td>imagen</td>
+<td>varchar(255)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Ruta de la imagen dentro de public/</td>
+</tr>
+<tr>
+<td>puntos_bonus</td>
+<td>smallint(5) unsigned</td>
+<td>No</td>
+<td></td>
+<td>50</td>
+<td>Puntos extra al obtener el premio</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>jugador_premios</code></h4>
+<p>Premios obtenidos por cada jugador (tabla asociativa).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>jugador_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → jugadores.id</td>
+<td></td>
+<td>Jugador relacionado</td>
+</tr>
+<tr>
+<td>premio_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → premios.id</td>
+<td></td>
+<td>Premio relacionado</td>
+</tr>
+<tr>
+<td>partida_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → partidas.id</td>
+<td></td>
+<td>Partida relacionada</td>
+</tr>
+<tr>
+<td>obtenido_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha en que se obtuvo</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>partidas</code></h4>
+<p>Cada ronda jugada: tema, nivel, aciertos, puntaje, tiempos.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>jugador_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → jugadores.id</td>
+<td></td>
+<td>Jugador relacionado</td>
+</tr>
+<tr>
+<td>tema_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → temas.id</td>
+<td></td>
+<td>Tema relacionado</td>
+</tr>
+<tr>
+<td>nivel_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → niveles.id</td>
+<td></td>
+<td>Nivel relacionado</td>
+</tr>
+<tr>
+<td>qr_set_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → qr_sets.id</td>
+<td></td>
+<td>Set QR (si la partida se inició por QR)</td>
+</tr>
+<tr>
+<td>total_preguntas</td>
+<td>tinyint(3) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Cantidad de preguntas de la partida</td>
+</tr>
+<tr>
+<td>correctas</td>
+<td>tinyint(3) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Respuestas correctas</td>
+</tr>
+<tr>
+<td>puntaje</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Puntos obtenidos</td>
+</tr>
+<tr>
+<td>porcentaje</td>
+<td>decimal(5,2)</td>
+<td>No</td>
+<td></td>
+<td>0.00</td>
+<td>% de aciertos</td>
+</tr>
+<tr>
+<td>aprobada</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>1 si alcanzó el % mínimo</td>
+</tr>
+<tr>
+<td>estado</td>
+<td>enum('en_curso','finalizada','abandonada')</td>
+<td>No</td>
+<td></td>
+<td>'en_curso'</td>
+<td>en_curso, finalizada o abandonada</td>
+</tr>
+<tr>
+<td>inicio</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha/hora de inicio</td>
+</tr>
+<tr>
+<td>fin</td>
+<td>datetime</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Fecha/hora de fin</td>
+</tr>
+<tr>
+<td>duracion_seg</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Duración total en segundos</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>respuestas</code></h4>
+<p>Respuesta a cada pregunta dentro de una partida, con su tiempo en ms.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>partida_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → partidas.id</td>
+<td></td>
+<td>Partida relacionada</td>
+</tr>
+<tr>
+<td>pregunta_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → preguntas.id</td>
+<td></td>
+<td>Pregunta relacionada</td>
+</tr>
+<tr>
+<td>opcion_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → opciones.id</td>
+<td></td>
+<td>Opción elegida (NULL = tiempo agotado)</td>
+</tr>
+<tr>
+<td>es_correcta</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>1 si es la respuesta correcta</td>
+</tr>
+<tr>
+<td>puntos</td>
+<td>smallint(5) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Puntos que otorga</td>
+</tr>
+<tr>
+<td>tiempo_ms</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>Tiempo que tardó en responder (milisegundos)</td>
+</tr>
+<tr>
+<td>respondida_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Momento de la respuesta</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>qr_sets</code></h4>
+<p>Sets de preguntas accesibles mediante código QR.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>codigo</td>
+<td>char(10)</td>
+<td>No</td>
+<td>UQ</td>
+<td></td>
+<td>Código único de 10 caracteres del QR</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(100)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>tema_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → temas.id</td>
+<td></td>
+<td>Tema relacionado</td>
+</tr>
+<tr>
+<td>nivel_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → niveles.id</td>
+<td></td>
+<td>Nivel relacionado</td>
+</tr>
+<tr>
+<td>activo</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = activo, 0 = desactivado (no se borra)</td>
+</tr>
+<tr>
+<td>creado_por</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → usuarios.id</td>
+<td></td>
+<td>Usuario que lo registró</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>qr_set_preguntas</code></h4>
+<p>Preguntas que componen cada set QR (tabla asociativa).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>qr_set_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK, FK → qr_sets.id</td>
+<td></td>
+<td>Set QR (si la partida se inició por QR)</td>
+</tr>
+<tr>
+<td>pregunta_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK, FK → preguntas.id</td>
+<td></td>
+<td>Pregunta relacionada</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>calificaciones</code></h4>
+<p>Valoración del jugador a un tema o a la aplicación + sugerencia de tema.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>jugador_id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>FK → jugadores.id</td>
+<td></td>
+<td>Jugador relacionado</td>
+</tr>
+<tr>
+<td>tema_id</td>
+<td>int(10) unsigned</td>
+<td>Sí</td>
+<td>FK → temas.id</td>
+<td></td>
+<td>Tema relacionado</td>
+</tr>
+<tr>
+<td>valoracion</td>
+<td>enum('medio','regular','mucho','bastante')</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>medio, regular, mucho o bastante</td>
+</tr>
+<tr>
+<td>comentario</td>
+<td>varchar(500)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Opinión del jugador</td>
+</tr>
+<tr>
+<td>sugerencia_tema</td>
+<td>varchar(120)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Tema nuevo sugerido</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>noticias</code></h4>
+<p>Noticias publicadas en la página pública.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>titulo</td>
+<td>varchar(150)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Título</td>
+</tr>
+<tr>
+<td>resumen</td>
+<td>varchar(300)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Resumen corto</td>
+</tr>
+<tr>
+<td>contenido</td>
+<td>text</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Texto completo</td>
+</tr>
+<tr>
+<td>fuente_url</td>
+<td>varchar(255)</td>
+<td>Sí</td>
+<td></td>
+<td></td>
+<td>Enlace a la fuente</td>
+</tr>
+<tr>
+<td>publicada</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>1</td>
+<td>1 = visible en el sitio</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabla <code>contactos</code></h4>
+<p>Mensajes enviados desde el formulario de contacto.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>Nulo</th>
+<th>Llave</th>
+<th>Por defecto</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int(10) unsigned</td>
+<td>No</td>
+<td>PK</td>
+<td>AUTO_INCREMENT</td>
+<td>Identificador único</td>
+</tr>
+<tr>
+<td>nombre</td>
+<td>varchar(100)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Nombre</td>
+</tr>
+<tr>
+<td>correo</td>
+<td>varchar(120)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Correo electrónico</td>
+</tr>
+<tr>
+<td>asunto</td>
+<td>varchar(150)</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Asunto del mensaje</td>
+</tr>
+<tr>
+<td>mensaje</td>
+<td>text</td>
+<td>No</td>
+<td></td>
+<td></td>
+<td>Contenido del mensaje</td>
+</tr>
+<tr>
+<td>leido</td>
+<td>tinyint(1)</td>
+<td>No</td>
+<td></td>
+<td>0</td>
+<td>1 = ya fue leído</td>
+</tr>
+<tr>
+<td>creado_en</td>
+<td>datetime</td>
+<td>No</td>
+<td></td>
+<td>CURRENT_TIMESTAMP</td>
+<td>Fecha de creación</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sec-9-patrones-y-tecnicas-aplicadas">9. Patrones y técnicas aplicadas</h2>
+<h3>9.1 MVC</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Responsabilidad</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Clases que integran las operaciones sobre las tablas, todas sobre la misma conexión</td>
+<td><code>app/Models/Pregunta.php</code> → <code>listarDetallado()</code>, <code>guardarConOpciones()</code></td>
+</tr>
+<tr>
+<td>Vista</td>
+<td>Plantillas PHP que solo muestran datos escapados con <code>e()</code></td>
+<td><code>app/Views/admin/preguntas/index.php</code></td>
+</tr>
+<tr>
+<td>Controlador</td>
+<td>Recibe la petición, valida con <code>Validador</code>, llama al modelo y elige la vista</td>
+<td><code>app/Controllers/Admin/PreguntasController.php</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>9.2 Singleton — <code>app/Core/Conexion.php</code></h3>
+<pre><code class="language-php">final class Conexion {
+    private static ?Conexion $instancia = null;   // única instancia
+    private PDO $pdo;
+    private function __construct() { /* new PDO(...) con ERRMODE_EXCEPTION */ }
+    public static function obtenerInstancia(): Conexion {
+        if (self::$instancia === null) { self::$instancia = new self(); }
+        return self::$instancia;
+    }
+    private function __clone() {}                  // no se puede clonar
+    public function __wakeup() { throw new LogicException(); } // ni deserializar
+}
+</code></pre>
+<h3>9.3 Interfaces</h3>
+<ul>
+<li><code>CrudInterface</code> (listar, obtener, crear, actualizar, eliminar) → implementada por <code>Modelo</code>, y por herencia por todos los modelos.</li>
+<li><code>ExportadorInterface</code> (exportar) → implementada por <code>ExportadorXlsx</code> y <code>ExportadorCsv</code>. <code>ReportesController::exportar(ExportadorInterface $e)</code> recibe cualquiera de los dos (polimorfismo).</li>
+</ul>
+<h3>9.4 Sanitizar y validar — <code>app/Core/Validador.php</code></h3>
+<ul>
+<li><strong>Sanitizar:</strong> <code>texto</code> (quita etiquetas y caracteres de control), <code>texto_largo</code>, <code>correo</code>, <code>entero</code>, <code>booleano</code>, <code>cedula</code>, <code>alias</code>.</li>
+<li><strong>Validar</strong> con reglas encadenadas: <code>requerido|min|max|correo|entero|entre|en|cedula|alias|password|coincide|unico|existe|color|url</code>.</li>
+<li><strong>Imágenes:</strong> extensión, tamaño, <code>getimagesize()</code> y rechazo de SVG con scripts.</li>
+</ul>
+<h3>9.5 Control de errores — <code>app/Core/ManejadorErrores.php</code></h3>
+<ul>
+<li><code>error_reporting(E_ALL)</code> y <code>display_errors = 1</code> en <strong>modo desarrollo</strong> (<code>config.php → entorno</code>).</li>
+<li><code>set_error_handler</code> convierte <em>warnings</em> y <em>notices</em> en excepciones; <code>set_exception_handler</code> y <code>register_shutdown_function</code> capturan excepciones y errores fatales.</li>
+<li>En desarrollo se muestra una página con tipo, mensaje, archivo, línea, fragmento de código y traza; en producción, un mensaje amable.</li>
+<li>Todo error se guarda en <code>storage/logs/errores.log</code> y puede verse en <strong>Admin → Bitácora de errores</strong>, donde además hay botones para provocar errores de prueba durante la presentación.</li>
+</ul>
+<h3>9.6 Seguridad</h3>
+<p>Sentencias preparadas (PDO), <code>password_hash</code>, tokens CSRF, escape HTML, sesión con <code>httponly</code> y regeneración de ID, control de roles, bloqueo por intentos fallidos y <code>.htaccess</code> que impide abrir <code>app/</code>, <code>config/</code>, <code>database/</code>, <code>routes/</code> y <code>storage/</code> desde el navegador.</p>
+<hr />
+<h2 id="sec-10-correspondencia-con-la-rubrica">10. Correspondencia con la rúbrica</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requisito de la rúbrica</th>
+<th>Dónde verlo en el sistema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Login, panel de usuarios, control de errores del login, cédula no editable, jQuery DataTable</td>
+<td><code>admin/login</code> · <em>Usuarios</em> → Modificar (cédula bloqueada)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Módulo de Registro de Usuarios (agregar, modificar, consultar) fuera del login</td>
+<td><em>Admin → Usuarios</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td>CRUD de temas y de preguntas por tema</td>
+<td><em>Admin → Temas</em> y <em>Preguntas</em></td>
+</tr>
+<tr>
+<td>4</td>
+<td>No pasar a nivel avanzado sin aprobar el básico</td>
+<td>Panel del jugador: niveles con candado</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Premios con imagen, por nivel, con puntos</td>
+<td><em>Admin → Premios</em> · <em>Jugador → Premios</em></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Opción múltiple y verdadero/falso</td>
+<td>Al jugar y en <em>Admin → Preguntas</em></td>
+</tr>
+<tr>
+<td>7</td>
+<td>CRUD de avatar con campo activo</td>
+<td><em>Jugador → Mi perfil</em> · <em>Admin → Avatares</em></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Puntos, barras de avance %, avance de otros y posición</td>
+<td><em>Jugador → Panel</em> y <em>Ranking</em></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Preguntas alineadas a nivel y tema</td>
+<td>Filtros en <em>Admin → Preguntas</em></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Acceso por QR</td>
+<td><em>Admin → Retos QR → Ver QR</em></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Conexión con Singleton</td>
+<td><code>app/Core/Conexion.php</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Control de errores visible en desarrollo</td>
+<td><em>Admin → Bitácora de errores → Provocar error</em></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Clase para sanitizar y validar</td>
+<td><code>app/Core/Validador.php</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Uso de interfaz</td>
+<td><code>app/Interfaces/</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Reporte con tiempos, totales, categoría popular, distribución y Excel</td>
+<td><em>Admin → Reportes → Descargar Excel</em></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Imagen distinta y animada según aciertos (+ sonido)</td>
+<td>Pantalla de resultado</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Página pública: software, contactos, noticias, importancia</td>
+<td><code>index.php?r=inicio</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Calificar tema y aplicación + sugerir tema</td>
+<td><em>Jugador → Califica</em></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Página pública de registro, selección de tema, niveles progresivos o QR</td>
+<td><em>Regístrate gratis</em></td>
+</tr>
+<tr>
+<td>—</td>
+<td>CSS propio</td>
+<td><code>public/assets/css/app.css</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td>Video y URLs del repositorio y del backup</td>
+<td>Tabla al inicio de este documento y <code>README.md</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>TriviaLab · Proyecto semestral de Desarrollo Web · Universidad Tecnológica de Panamá</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+{
+  const oscuro = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: false, theme: oscuro ? 'dark' : 'base', securityLevel: 'strict', er: { fontSize: 15 }, class: { },
+      themeVariables: oscuro ? {} : { primaryColor: '#EEE9FF', primaryBorderColor: '#5B3CC4', primaryTextColor: '#1d1838', lineColor: '#6E6A85', secondaryColor: '#FFF4D1', tertiaryColor: '#F7F5FF', fontFamily: 'Outfit, sans-serif', fontSize: '16px' } });
+    document.addEventListener('click', ev => { const f = ev.target.closest('.dia'); if (f && ev.target.closest('svg')) f.classList.toggle('zoom'); });
+    mermaid.run({ querySelector: 'pre.mermaid' }).then(() => document.body.dataset.listo = '1').catch(e => { console.error(e); document.body.dataset.listo = '1'; });
+  }
+}
+</script>
+</body>
+</html>
