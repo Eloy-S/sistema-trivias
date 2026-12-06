@@ -169,113 +169,113 @@ Todas las tablas usan **InnoDB** con llaves foráneas para mantener la integrida
 
 ### 6.1 Página pública y registro
 
-[![Página de inicio](docs/capturas/01-inicio.png)](docs/capturas/01-inicio.png)
+[![Página de inicio](capturas/01-inicio.png)](capturas/01-inicio.png)
 *Figura 1. Página pública con la información del software y los temas disponibles.*
 
-[![Importancia y noticias](docs/capturas/02-importancia-noticias.png)](docs/capturas/02-importancia-noticias.png)
+[![Importancia y noticias](capturas/02-importancia-noticias.png)](capturas/02-importancia-noticias.png)
 *Figura 2. Importancia de las trivias en las capacitaciones.*
 
-[![Contacto](docs/capturas/03-contacto.png)](docs/capturas/03-contacto.png)
+[![Contacto](capturas/03-contacto.png)](capturas/03-contacto.png)
 *Figura 3. Formulario de contacto.*
 
-[![Registro de jugador](docs/capturas/04-registro-jugador.png)](docs/capturas/04-registro-jugador.png)
+[![Registro de jugador](capturas/04-registro-jugador.png)](capturas/04-registro-jugador.png)
 *Figura 4. Registro público del jugador con elección de avatar.*
 
 ### 6.2 Experiencia del jugador
 
-[![Panel del jugador](docs/capturas/05-panel-jugador.png)](docs/capturas/05-panel-jugador.png)
+[![Panel del jugador](capturas/05-panel-jugador.png)](capturas/05-panel-jugador.png)
 *Figura 5. Panel del jugador con puntos y barras de avance en % por tema y nivel.*
 
-[![Niveles bloqueados](docs/capturas/06-niveles-bloqueados.png)](docs/capturas/06-niveles-bloqueados.png)
+[![Niveles bloqueados](capturas/06-niveles-bloqueados.png)](capturas/06-niveles-bloqueados.png)
 *Figura 6. Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.*
 
-[![Pregunta de opción múltiple](docs/capturas/07-pregunta-opcion-multiple.png)](docs/capturas/07-pregunta-opcion-multiple.png)
+[![Pregunta de opción múltiple](capturas/07-pregunta-opcion-multiple.png)](capturas/07-pregunta-opcion-multiple.png)
 *Figura 7. Pregunta de opción múltiple con temporizador.*
 
-[![Pregunta verdadero o falso](docs/capturas/08-pregunta-verdadero-falso.png)](docs/capturas/08-pregunta-verdadero-falso.png)
+[![Pregunta verdadero o falso](capturas/08-pregunta-verdadero-falso.png)](capturas/08-pregunta-verdadero-falso.png)
 *Figura 8. Pregunta de verdadero o falso con su corrección y explicación.*
 
-[![Resultado 5 de 5](docs/capturas/09-resultado-5de5.png)](docs/capturas/09-resultado-5de5.png)
+[![Resultado 5 de 5](capturas/09-resultado-5de5.png)](capturas/09-resultado-5de5.png)
 *Figura 9. Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.*
 
-[![Resultado bajo](docs/capturas/10-resultado-bajo.png)](docs/capturas/10-resultado-bajo.png)
+[![Resultado bajo](capturas/10-resultado-bajo.png)](capturas/10-resultado-bajo.png)
 *Figura 10. Con pocos aciertos se muestra una imagen animada diferente.*
 
-[![Ranking](docs/capturas/11-ranking.png)](docs/capturas/11-ranking.png)
+[![Ranking](capturas/11-ranking.png)](capturas/11-ranking.png)
 *Figura 11. Ranking global, avance de otros jugadores y posición en los temas en común.*
 
-[![Vitrina de premios](docs/capturas/12-vitrina-premios.png)](docs/capturas/12-vitrina-premios.png)
+[![Vitrina de premios](capturas/12-vitrina-premios.png)](capturas/12-vitrina-premios.png)
 *Figura 12. Vitrina de premios del jugador.*
 
-[![Perfil y avatar](docs/capturas/13-perfil-avatar.png)](docs/capturas/13-perfil-avatar.png)
+[![Perfil y avatar](capturas/13-perfil-avatar.png)](capturas/13-perfil-avatar.png)
 *Figura 13. Avatares propios: crear, modificar y activar o desactivar sin borrarlos.*
 
-[![Calificar](docs/capturas/14-calificar.png)](docs/capturas/14-calificar.png)
+[![Calificar](capturas/14-calificar.png)](capturas/14-calificar.png)
 *Figura 14. Calificación del tema o la aplicación y sugerencia de un tema nuevo.*
 
 ### 6.3 Acceso por código QR
 
-[![Reto QR generado](docs/capturas/25-qr-generado.png)](docs/capturas/25-qr-generado.png)
+[![Reto QR generado](capturas/25-qr-generado.png)](capturas/25-qr-generado.png)
 *Figura 15. Reto QR generado desde el panel administrativo.*
 
-[![QR desde el celular](docs/capturas/15-qr-celular.png)](docs/capturas/15-qr-celular.png)
+[![QR desde el celular](capturas/15-qr-celular.png)](capturas/15-qr-celular.png)
 *Figura 16. Reto abierto desde el celular después de escanear el código.*
 
 ### 6.4 Panel administrativo
 
-[![Login con errores](docs/capturas/16-login-errores.png)](docs/capturas/16-login-errores.png)
+[![Login con errores](capturas/16-login-errores.png)](capturas/16-login-errores.png)
 *Figura 17. Control de errores del login: credenciales incorrectas e intentos restantes.*
 
-[![Dashboard](docs/capturas/17-dashboard.png)](docs/capturas/17-dashboard.png)
+[![Dashboard](capturas/17-dashboard.png)](capturas/17-dashboard.png)
 *Figura 18. Dashboard con indicadores y gráficas.*
 
-[![Usuarios](docs/capturas/18-usuarios-datatable.png)](docs/capturas/18-usuarios-datatable.png)
+[![Usuarios](capturas/18-usuarios-datatable.png)](capturas/18-usuarios-datatable.png)
 *Figura 19. Módulo de Registro de Usuarios con jQuery DataTables.*
 
-[![Cédula bloqueada](docs/capturas/19-usuario-cedula-bloqueada.png)](docs/capturas/19-usuario-cedula-bloqueada.png)
+[![Cédula bloqueada](capturas/19-usuario-cedula-bloqueada.png)](capturas/19-usuario-cedula-bloqueada.png)
 *Figura 20. Al modificar un usuario la cédula no se puede editar.*
 
-[![Temas](docs/capturas/20-temas.png)](docs/capturas/20-temas.png)
+[![Temas](capturas/20-temas.png)](capturas/20-temas.png)
 *Figura 21. CRUD de temas.*
 
-[![Preguntas filtradas](docs/capturas/21-preguntas-filtradas.png)](docs/capturas/21-preguntas-filtradas.png)
+[![Preguntas filtradas](capturas/21-preguntas-filtradas.png)](capturas/21-preguntas-filtradas.png)
 *Figura 22. Preguntas alineadas y filtradas por tema y nivel.*
 
-[![Formulario de pregunta](docs/capturas/22-formulario-pregunta.png)](docs/capturas/22-formulario-pregunta.png)
+[![Formulario de pregunta](capturas/22-formulario-pregunta.png)](capturas/22-formulario-pregunta.png)
 *Figura 23. Formulario de pregunta con tipo y opción correcta.*
 
-[![Premios](docs/capturas/23-premios.png)](docs/capturas/23-premios.png)
+[![Premios](capturas/23-premios.png)](capturas/23-premios.png)
 *Figura 24. Premios con imagen, nivel y puntos de bonificación.*
 
-[![Avatares](docs/capturas/24-avatares-activo.png)](docs/capturas/24-avatares-activo.png)
+[![Avatares](capturas/24-avatares-activo.png)](capturas/24-avatares-activo.png)
 *Figura 25. CRUD de avatares con el campo Activo.*
 
 ### 6.5 Reportes y control de errores
 
-[![Reportes](docs/capturas/26-reportes.png)](docs/capturas/26-reportes.png)
+[![Reportes](capturas/26-reportes.png)](capturas/26-reportes.png)
 *Figura 26. Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.*
 
-[![Excel](docs/capturas/27-excel.png)](docs/capturas/27-excel.png)
+[![Excel](capturas/27-excel.png)](capturas/27-excel.png)
 *Figura 27. Reporte descargado en Excel, hoja «Avance por jugador».*
 
-[![Calificaciones](docs/capturas/28-calificaciones.png)](docs/capturas/28-calificaciones.png)
+[![Calificaciones](capturas/28-calificaciones.png)](capturas/28-calificaciones.png)
 *Figura 28. Calificaciones de los jugadores y temas sugeridos.*
 
-[![Error en desarrollo](docs/capturas/29-error-desarrollo.png)](docs/capturas/29-error-desarrollo.png)
+[![Error en desarrollo](capturas/29-error-desarrollo.png)](capturas/29-error-desarrollo.png)
 *Figura 29. En modo desarrollo se muestra el error con su archivo, línea, código y traza.*
 
 ### 6.6 Código
 
-[![Singleton](docs/capturas/30-codigo-singleton.png)](docs/capturas/30-codigo-singleton.png)
+[![Singleton](capturas/30-codigo-singleton.png)](capturas/30-codigo-singleton.png)
 *Figura 30. Conexión a la base de datos con el patrón Singleton.*
 
-[![Interfaz](docs/capturas/31-codigo-interfaz.png)](docs/capturas/31-codigo-interfaz.png)
+[![Interfaz](capturas/31-codigo-interfaz.png)](capturas/31-codigo-interfaz.png)
 *Figura 31. Interfaz CrudInterface y su implementación en la clase Modelo.*
 
-[![Validador](docs/capturas/32-codigo-validador.png)](docs/capturas/32-codigo-validador.png)
+[![Validador](capturas/32-codigo-validador.png)](capturas/32-codigo-validador.png)
 *Figura 32. Clase Validador para sanitizar y validar datos.*
 
-[![Estructura MVC](docs/capturas/33-estructura-mvc.png)](docs/capturas/33-estructura-mvc.png)
+[![Estructura MVC](capturas/33-estructura-mvc.png)](capturas/33-estructura-mvc.png)
 *Figura 33. Estructura de carpetas del proyecto con arquitectura MVC.*
 
 ---
