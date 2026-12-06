@@ -2,7 +2,7 @@
 
 **Universidad Tecnológica de Panamá** – Facultad de Ingeniería de Sistemas Computacionales
 **Curso:** Desarrollo Web – Grupo 1S3122 – II Semestre 2026
-**Autores:** Dereck Moreno y Marcos Navarro
+**Autores:** Dereck Moreno, Marcos Navarro, Alcibiades Chanis y Eloy Samaniego
 
 ---
 
@@ -475,7 +475,9 @@ El proyecto sigue el patrón **MVC** con un **Front Controller**: todas las peti
 
 ## 8. 🎓 Autores
 
-**Dereck Moreno**
-**Marcos Navarro**
+- **Dereck Moreno**
+- **Marcos Navarro**
+- **Alcibiades Chanis**
+- **Eloy Samaniego**
 
 Universidad Tecnológica de Panamá – Desarrollo Web – II Semestre 2026
