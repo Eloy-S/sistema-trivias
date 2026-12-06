@@ -31,7 +31,7 @@ El objetivo es aplicar en un proyecto completo el patrón MVC, el patrón Single
 
 | Recurso | Enlace |
 |---|---|
-| 🎬 Video explicativo | `https://youtu.be/ID_DEL_VIDEO` |
+| 🎬 Video explicativo | [https://www.youtube.com/watch?v=_stgMbPAQmQ](https://www.youtube.com/watch?v=_stgMbPAQmQ) |
 | 💾 Backup de la base de datos | [`database/trivias_db.sql`](database/trivias_db.sql) |
 | 📘 Documentación UML | [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) |
 
