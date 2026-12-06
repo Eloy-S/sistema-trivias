@@ -8,7 +8,7 @@
 |---|---|
 | Repositorio del proyecto | https://github.com/dereckm04/sistema-trivias |
 | Backup de la base de datos | https://github.com/dereckm04/sistema-trivias/blob/main/database/trivias_db.sql |
-| Video explicativo | `https://youtu.be/ID_DEL_VIDEO` _(pendiente)_ |
+| Video explicativo | https://www.youtube.com/watch?v=_stgMbPAQmQ |
 
 ---
 
