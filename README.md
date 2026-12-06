@@ -167,116 +167,283 @@ Todas las tablas usan **InnoDB** con llaves foráneas para mantener la integrida
 
 ## 6. 🖼️ Evidencias del funcionamiento
 
+Cada captura muestra una parte del sistema funcionando, explica qué se ve y qué requisito de la rúbrica cumple.
+
 ### 6.1 Página pública y registro
 
-[![Página de inicio](capturas/01-inicio.png)](capturas/01-inicio.png)
-*Figura 1. Página pública con la información del software y los temas disponibles.*
+#### Figura 1. Página pública con la información del software y los temas disponibles.
 
-[![Importancia y noticias](capturas/02-importancia-noticias.png)](capturas/02-importancia-noticias.png)
-*Figura 2. Importancia de las trivias en las capacitaciones.*
+Es la primera pantalla que ve cualquier visitante, sin iniciar sesión. Presenta qué es TriviaLab, una pregunta de ejemplo y cifras reales tomadas de la base de datos (jugadores, partidas, preguntas e insignias ganadas). Más abajo se describen las funciones del software y los temas disponibles.
 
-[![Contacto](capturas/03-contacto.png)](capturas/03-contacto.png)
-*Figura 3. Formulario de contacto.*
+> ✅ **Requisito 17: página pública con información del software.**
 
-[![Registro de jugador](capturas/04-registro-jugador.png)](capturas/04-registro-jugador.png)
-*Figura 4. Registro público del jugador con elección de avatar.*
+[![Página pública con la información del software y los temas disponibles.](capturas/01-inicio.png)](capturas/01-inicio.png)
+
+#### Figura 2. Importancia de las trivias en las capacitaciones.
+
+Sección que explica por qué un sistema de trivias sirve para capacitar: aprendizaje activo, retroalimentación inmediata, motivación, medición del avance, sesiones cortas y sana competencia. Debajo aparecen las noticias, que el administrador publica desde el panel.
+
+> ✅ **Requisito 17: importancia de tener un sistema de trivias para capacitaciones y noticias sobre este tipo de aplicación.**
+
+[![Importancia de las trivias en las capacitaciones.](capturas/02-importancia-noticias.png)](capturas/02-importancia-noticias.png)
+
+#### Figura 3. Formulario de contacto.
+
+Muestra los datos de contacto y un formulario. El mensaje se valida (nombre, correo válido, asunto y mensaje con largo mínimo), se guarda en la tabla `contactos` y el administrador lo lee en *Panel → Mensajes*.
+
+> ✅ **Requisito 17: contactos en la página pública.**
+
+[![Formulario de contacto.](capturas/03-contacto.png)](capturas/03-contacto.png)
+
+#### Figura 4. Registro público del jugador con elección de avatar.
+
+Cualquier persona crea su cuenta de jugador con nombre, alias, correo y contraseña segura, y elige un avatar del catálogo. Si un dato no es válido o el alias o el correo ya existen, el formulario muestra el error bajo el campo. Al registrarse entra directo a su panel.
+
+> ✅ **Requisito 19: página pública donde los usuarios se registran para jugar.**
+
+[![Registro público del jugador con elección de avatar.](capturas/04-registro-jugador.png)](capturas/04-registro-jugador.png)
 
 ### 6.2 Experiencia del jugador
 
-[![Panel del jugador](capturas/05-panel-jugador.png)](capturas/05-panel-jugador.png)
-*Figura 5. Panel del jugador con puntos y barras de avance en % por tema y nivel.*
+#### Figura 5. Panel del jugador con puntos y barras de avance en % por tema y nivel.
 
-[![Niveles bloqueados](capturas/06-niveles-bloqueados.png)](capturas/06-niveles-bloqueados.png)
-*Figura 6. Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.*
+Arriba se ven el avatar, los puntos acumulados, la posición en el ranking y las insignias. Cada tema tiene una barra con el % de avance (niveles aprobados de 3) y etiquetas del estado de cada nivel: aprobado ✔, disponible ▶ o bloqueado 🔒. Abajo están las últimas partidas con aciertos y resultado.
 
-[![Pregunta de opción múltiple](capturas/07-pregunta-opcion-multiple.png)](capturas/07-pregunta-opcion-multiple.png)
-*Figura 7. Pregunta de opción múltiple con temporizador.*
+> ✅ **Requisito 8: el jugador ve sus puntos y una barra de alcance en % con respecto al tema y al nivel.**
 
-[![Pregunta verdadero o falso](capturas/08-pregunta-verdadero-falso.png)](capturas/08-pregunta-verdadero-falso.png)
-*Figura 8. Pregunta de verdadero o falso con su corrección y explicación.*
+[![Panel del jugador con puntos y barras de avance en % por tema y nivel.](capturas/05-panel-jugador.png)](capturas/05-panel-jugador.png)
 
-[![Resultado 5 de 5](capturas/09-resultado-5de5.png)](capturas/09-resultado-5de5.png)
-*Figura 9. Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.*
+#### Figura 6. Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.
 
-[![Resultado bajo](capturas/10-resultado-bajo.png)](capturas/10-resultado-bajo.png)
-*Figura 10. Con pocos aciertos se muestra una imagen animada diferente.*
+Al entrar a un tema se muestran sus niveles. Solo el primero está disponible; los demás tienen candado y el botón Jugar no aparece. Los niveles se van mostrando conforme avanza: el que está más adelante aparece como «???». El bloqueo también se verifica en el servidor, por lo que no se puede saltar ni escribiendo la dirección a mano.
 
-[![Ranking](capturas/11-ranking.png)](capturas/11-ranking.png)
-*Figura 11. Ranking global, avance de otros jugadores y posición en los temas en común.*
+> ✅ **Requisito 4: el jugador no pasa a un nivel avanzado sin pasar el básico. Requisito 19: los niveles se muestran conforme avanza.**
 
-[![Vitrina de premios](capturas/12-vitrina-premios.png)](capturas/12-vitrina-premios.png)
-*Figura 12. Vitrina de premios del jugador.*
+[![Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.](capturas/06-niveles-bloqueados.png)](capturas/06-niveles-bloqueados.png)
 
-[![Perfil y avatar](capturas/13-perfil-avatar.png)](capturas/13-perfil-avatar.png)
-*Figura 13. Avatares propios: crear, modificar y activar o desactivar sin borrarlos.*
+#### Figura 7. Pregunta de opción múltiple con temporizador.
 
-[![Calificar](capturas/14-calificar.png)](capturas/14-calificar.png)
-*Figura 14. Calificación del tema o la aplicación y sugerencia de un tema nuevo.*
+Cada partida tiene 5 preguntas al azar del tema y nivel elegidos. Arriba están el tema, el nivel, el contador de preguntas, los puntos y un reloj circular con la cuenta regresiva. Las opciones aparecen en orden aleatorio y el navegador nunca recibe cuál es la correcta.
+
+> ✅ **Requisito 6: pregunta de escoger la mejor respuesta. Requisito 9: preguntas alineadas al tema y al nivel.**
+
+[![Pregunta de opción múltiple con temporizador.](capturas/07-pregunta-opcion-multiple.png)](capturas/07-pregunta-opcion-multiple.png)
+
+#### Figura 8. Pregunta de verdadero o falso con su corrección y explicación.
+
+Las preguntas de verdadero o falso se muestran con dos botones grandes. Al responder, el servidor corrige: la opción correcta se pinta en verde (o la elegida en rojo si falló), suena un efecto y se muestra la explicación. Responder rápido da puntos extra.
+
+> ✅ **Requisito 6: el tipo de pregunta puede variar (opción múltiple o verdadero/falso).**
+
+[![Pregunta de verdadero o falso con su corrección y explicación.](capturas/08-pregunta-verdadero-falso.png)](capturas/08-pregunta-verdadero-falso.png)
+
+#### Figura 9. Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.
+
+Al terminar se muestra una imagen animada según los aciertos; con 5/5 es un trofeo con confeti y sonido de victoria. Como el jugador aprobó, gana la insignia del nivel con sus puntos de bonificación y se desbloquea el siguiente. A la derecha está el repaso de cada respuesta con su tiempo.
+
+> ✅ **Requisito 16: imagen con movimiento distinta según las preguntas contestadas. Requisito 5: el premio corresponde al éxito del nivel y suma puntos.**
+
+[![Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.](capturas/09-resultado-5de5.png)](capturas/09-resultado-5de5.png)
+
+#### Figura 10. Con pocos aciertos se muestra una imagen animada diferente.
+
+Con 0/5 aparece una nube con lluvia y un arcoíris animado y el mensaje «¡No te rindas!». Hay una imagen distinta para cada resultado: 5/5 trofeo, 4/5 medalla, 3/5 cohete, 2/5 bombilla, 1/5 tortuga y 0/5 nube. Como no alcanzó el % mínimo, se le indica cuánto necesita para aprobar.
+
+> ✅ **Requisito 16: si es 5/5 una imagen, si es 4/5 otra, y así sucesivamente.**
+
+[![Con pocos aciertos se muestra una imagen animada diferente.](capturas/10-resultado-bajo.png)](capturas/10-resultado-bajo.png)
+
+#### Figura 11. Ranking global, avance de otros jugadores y posición en los temas en común.
+
+A la izquierda, el ranking global por puntos con podio. A la derecha, una tabla por tema con el avance de cada jugador; el jugador resaltado es quien inició sesión, con su posición («#1 de 4»). Los temas que también jugó aparecen marcados como «Tema en común».
+
+> ✅ **Requisito 8: el jugador puede ver el avance de otros jugadores y su posición frente a temas comunes.**
+
+[![Ranking global, avance de otros jugadores y posición en los temas en común.](capturas/11-ranking.png)](capturas/11-ranking.png)
+
+#### Figura 12. Vitrina de premios del jugador.
+
+Muestra todas las insignias del sistema, una por tema y nivel. Las ganadas aparecen a color con la fecha en que se obtuvieron; las pendientes, en gris como bloqueadas. Sirve como motivación para completar la colección.
+
+> ✅ **Requisito 5: los premios incluyen una imagen y sirven como motor de motivación.**
+
+[![Vitrina de premios del jugador.](capturas/12-vitrina-premios.png)](capturas/12-vitrina-premios.png)
+
+#### Figura 13. Avatares propios: crear, modificar y activar o desactivar sin borrarlos.
+
+El jugador elige un avatar del catálogo o sube su propia imagen. En «Mis avatares personalizados» puede modificarlos (lápiz) y desactivarlos o activarlos (ojo). Un avatar inactivo deja de usarse pero no se borra de la base de datos.
+
+> ✅ **Requisito 7: módulo para agregar una imagen, modificarla y un campo «Activo» que desactiva su uso sin borrarla.**
+
+[![Avatares propios: crear, modificar y activar o desactivar sin borrarlos.](capturas/13-perfil-avatar.png)](capturas/13-perfil-avatar.png)
+
+#### Figura 14. Calificación del tema o la aplicación y sugerencia de un tema nuevo.
+
+El jugador elige qué calificar (la aplicación o un tema) y qué tanto le gustó jugar: medio, regular, mucho o bastante. Puede escribir su opinión del tema y sugerir un tema nuevo en el cuadro de texto. Las respuestas llegan al panel en *Calificaciones*.
+
+> ✅ **Requisito 18: evaluar el tema y la aplicación, y proponer otro tema en un cuadro de texto.**
+
+[![Calificación del tema o la aplicación y sugerencia de un tema nuevo.](capturas/14-calificar.png)](capturas/14-calificar.png)
 
 ### 6.3 Acceso por código QR
 
-[![Reto QR generado](capturas/25-qr-generado.png)](capturas/25-qr-generado.png)
-*Figura 15. Reto QR generado desde el panel administrativo.*
+#### Figura 15. Reto QR generado desde el panel administrativo.
 
-[![QR desde el celular](capturas/15-qr-celular.png)](capturas/15-qr-celular.png)
-*Figura 16. Reto abierto desde el celular después de escanear el código.*
+El administrador crea un reto eligiendo tema, nivel y las preguntas del set. El sistema genera un código único y su QR, que se puede descargar en PNG o imprimir. Al lado se ven el enlace del reto y la lista de preguntas incluidas.
+
+> ✅ **Requisito 10: con el QR se accede a un set de preguntas.**
+
+[![Reto QR generado desde el panel administrativo.](capturas/25-qr-generado.png)](capturas/25-qr-generado.png)
+
+#### Figura 16. Reto abierto desde el celular después de escanear el código.
+
+Al escanear el QR con el celular se abre el reto. Si no hay sesión, el sistema pide iniciar sesión y luego vuelve solo al reto. Se muestran el tema, el nivel y la cantidad de preguntas; si el nivel del reto está bloqueado para ese jugador, se le avisa.
+
+> ✅ **Requisito 10: acceso por QR. Requisito 19: el jugador puede entrar a jugar por QR.**
+
+[![Reto abierto desde el celular después de escanear el código.](capturas/15-qr-celular.png)](capturas/15-qr-celular.png)
 
 ### 6.4 Panel administrativo
 
-[![Login con errores](capturas/16-login-errores.png)](capturas/16-login-errores.png)
-*Figura 17. Control de errores del login: credenciales incorrectas e intentos restantes.*
+#### Figura 17. Control de errores del login: credenciales incorrectas e intentos restantes.
 
-[![Dashboard](capturas/17-dashboard.png)](capturas/17-dashboard.png)
-*Figura 18. Dashboard con indicadores y gráficas.*
+El login del panel valida los campos y muestra mensajes claros bajo cada uno. Con una contraseña incorrecta indica cuántos intentos quedan; a los 5 intentos fallidos bloquea el acceso por 5 minutos. También avisa si el usuario está desactivado. El registro de usuarios no aparece en esta pantalla.
 
-[![Usuarios](capturas/18-usuarios-datatable.png)](capturas/18-usuarios-datatable.png)
-*Figura 19. Módulo de Registro de Usuarios con jQuery DataTables.*
+> ✅ **Requisito 1: login con control de errores.**
 
-[![Cédula bloqueada](capturas/19-usuario-cedula-bloqueada.png)](capturas/19-usuario-cedula-bloqueada.png)
-*Figura 20. Al modificar un usuario la cédula no se puede editar.*
+[![Control de errores del login: credenciales incorrectas e intentos restantes.](capturas/16-login-errores.png)](capturas/16-login-errores.png)
 
-[![Temas](capturas/20-temas.png)](capturas/20-temas.png)
-*Figura 21. CRUD de temas.*
+#### Figura 18. Dashboard con indicadores y gráficas.
 
-[![Preguntas filtradas](capturas/21-preguntas-filtradas.png)](capturas/21-preguntas-filtradas.png)
-*Figura 22. Preguntas alineadas y filtradas por tema y nivel.*
+Al entrar al panel se ven los indicadores principales (total de jugadores, total de partidas, promedio de puntuación y categoría popular), una gráfica de en qué nivel está cada jugador, las partidas por tema y las últimas partidas jugadas. El menú lateral da acceso a todos los módulos.
 
-[![Formulario de pregunta](capturas/22-formulario-pregunta.png)](capturas/22-formulario-pregunta.png)
-*Figura 23. Formulario de pregunta con tipo y opción correcta.*
+> ✅ **Requisito 15: resumen de totales y de la categoría popular.**
 
-[![Premios](capturas/23-premios.png)](capturas/23-premios.png)
-*Figura 24. Premios con imagen, nivel y puntos de bonificación.*
+[![Dashboard con indicadores y gráficas.](capturas/17-dashboard.png)](capturas/17-dashboard.png)
 
-[![Avatares](capturas/24-avatares-activo.png)](capturas/24-avatares-activo.png)
-*Figura 25. CRUD de avatares con el campo Activo.*
+#### Figura 19. Módulo de Registro de Usuarios con jQuery DataTables.
+
+Listado de los usuarios administrativos y operativos con cédula, nombre, correo, rol, estado y último acceso. La tabla usa jQuery DataTables: buscador, orden por columna y paginación. Desde aquí se registran usuarios nuevos y se consultan, modifican o desactivan.
+
+> ✅ **Requisitos 1 y 2: módulo de usuarios con agregar, modificar y consultar, ubicado en la sección de Usuarios y no en el login, con jQuery DataTable.**
+
+[![Módulo de Registro de Usuarios con jQuery DataTables.](capturas/18-usuarios-datatable.png)](capturas/18-usuarios-datatable.png)
+
+#### Figura 20. Al modificar un usuario la cédula no se puede editar.
+
+En el formulario de modificar, la cédula aparece bloqueada con el aviso «La cédula no se puede editar». Además, si alguien altera el formulario para enviar otra cédula, el servidor rechaza el cambio y el modelo descarta ese campo.
+
+> ✅ **Requisito 1: no se puede editar la cédula.**
+
+[![Al modificar un usuario la cédula no se puede editar.](capturas/19-usuario-cedula-bloqueada.png)](capturas/19-usuario-cedula-bloqueada.png)
+
+#### Figura 21. CRUD de temas.
+
+Lista de temas (PHP, JavaScript, Laravel) con su descripción, la cantidad de preguntas y partidas y su estado. Se pueden crear temas nuevos, editarlos, desactivarlos o eliminarlos, y agregarles preguntas directamente. Los temas ya no se cargan solo desde la base de datos: tienen su propio módulo.
+
+> ✅ **Requisito 3: módulo para crear temas y las preguntas relacionadas.**
+
+[![CRUD de temas.](capturas/20-temas.png)](capturas/20-temas.png)
+
+#### Figura 22. Preguntas alineadas y filtradas por tema y nivel.
+
+El listado de preguntas se filtra por tema y por nivel; aquí se ven las de PHP nivel Novato. Cada pregunta indica su tipo, puntos, tiempo límite y estado, y se puede editar, activar o desactivar y eliminar.
+
+> ✅ **Requisito 3: preguntas relacionadas a los temas. Requisito 9: preguntas alineadas al nivel de conocimiento y al tema.**
+
+[![Preguntas alineadas y filtradas por tema y nivel.](capturas/21-preguntas-filtradas.png)](capturas/21-preguntas-filtradas.png)
+
+#### Figura 23. Formulario de pregunta con tipo y opción correcta.
+
+Al crear o editar una pregunta se eligen el tema, el nivel y el tipo. En opción múltiple se escriben de 2 a 6 opciones y se marca la correcta; en verdadero o falso solo se indica si la afirmación es verdadera o falsa. También se define la explicación, los puntos y el tiempo límite.
+
+> ✅ **Requisito 6: tipos de pregunta variables.**
+
+[![Formulario de pregunta con tipo y opción correcta.](capturas/22-formulario-pregunta.png)](capturas/22-formulario-pregunta.png)
+
+#### Figura 24. Premios con imagen, nivel y puntos de bonificación.
+
+Cada premio pertenece a un tema y a un nivel, tiene su imagen y los puntos extra que suma al obtenerlo. Se otorga automáticamente la primera vez que el jugador aprueba ese nivel; la tarjeta indica cuántas veces se ha otorgado.
+
+> ✅ **Requisito 5: módulo de premios con imagen, correspondiente al éxito de un nivel y con puntos.**
+
+[![Premios con imagen, nivel y puntos de bonificación.](capturas/23-premios.png)](capturas/23-premios.png)
+
+#### Figura 25. CRUD de avatares con el campo Activo.
+
+Catálogo de avatares con su imagen, origen (catálogo o subido por un jugador), cuántos jugadores lo usan y su estado. El botón del ojo activa o desactiva cada avatar; uno inactivo no se puede elegir, pero sigue guardado en la base de datos.
+
+> ✅ **Requisito 7: CRUD de avatar con campo «Activo» para desactivarlo sin borrarlo.**
+
+[![CRUD de avatares con el campo Activo.](capturas/24-avatares-activo.png)](capturas/24-avatares-activo.png)
 
 ### 6.5 Reportes y control de errores
 
-[![Reportes](capturas/26-reportes.png)](capturas/26-reportes.png)
-*Figura 26. Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.*
+#### Figura 26. Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.
 
-[![Excel](capturas/27-excel.png)](capturas/27-excel.png)
-*Figura 27. Reporte descargado en Excel, hoja «Avance por jugador».*
+Arriba: total de jugadores, total de partidas, promedio de puntuación, categoría popular y tiempo promedio de respuesta. Las gráficas muestran la distribución de jugadores por nivel (en los datos de ejemplo: 3 principiantes, 1 novato y 1 experto) y la popularidad de cada tema. La tabla detalla, por jugador y tema, el nivel actual, el % de avance, el tiempo promedio que tarda en responder y el tiempo entre un nivel y otro.
 
-[![Calificaciones](capturas/28-calificaciones.png)](capturas/28-calificaciones.png)
-*Figura 28. Calificaciones de los jugadores y temas sugeridos.*
+> ✅ **Requisito 15: reporte de jugadores con temas, % de avance, tiempos, totales, categoría popular y distribución por nivel.**
 
-[![Error en desarrollo](capturas/29-error-desarrollo.png)](capturas/29-error-desarrollo.png)
-*Figura 29. En modo desarrollo se muestra el error con su archivo, línea, código y traza.*
+[![Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.](capturas/26-reportes.png)](capturas/26-reportes.png)
+
+#### Figura 27. Reporte descargado en Excel, hoja «Avance por jugador».
+
+El botón «Descargar reporte en Excel» genera un archivo `.xlsx` con cuatro hojas: Resumen, Avance por jugador, Tiempos entre niveles y Jugadores. Aquí se ve la hoja de avance con el nivel actual, el % por tema, los puntos y los tiempos de cada jugador.
+
+> ✅ **Requisito 15: un reporte en Excel de los jugadores y su avance.**
+
+[![Reporte descargado en Excel, hoja «Avance por jugador».](capturas/27-excel.png)](capturas/27-excel.png)
+
+#### Figura 28. Calificaciones de los jugadores y temas sugeridos.
+
+Resume cuántas veces se calificó cada tema y la aplicación con cada valoración, y lista los temas nuevos que sugieren los jugadores. Abajo está el detalle de cada calificación con su comentario.
+
+> ✅ **Requisito 18: resultados de la evaluación de temas y de la aplicación.**
+
+[![Calificaciones de los jugadores y temas sugeridos.](capturas/28-calificaciones.png)](capturas/28-calificaciones.png)
+
+#### Figura 29. En modo desarrollo se muestra el error con su archivo, línea, código y traza.
+
+Como el sistema está en fase de desarrollo, cualquier error se muestra completo: tipo, mensaje, archivo, línea, el fragmento de código resaltado y la traza. Aquí se provocó a propósito un error de SQL desde *Bitácora de errores*. Todos los errores además quedan registrados en `storage/logs/errores.log`.
+
+> ✅ **Requisito 12: control de errores que permite ver todos los errores en la fase de desarrollo.**
+
+[![En modo desarrollo se muestra el error con su archivo, línea, código y traza.](capturas/29-error-desarrollo.png)](capturas/29-error-desarrollo.png)
 
 ### 6.6 Código
 
-[![Singleton](capturas/30-codigo-singleton.png)](capturas/30-codigo-singleton.png)
-*Figura 30. Conexión a la base de datos con el patrón Singleton.*
+#### Figura 30. Conexión a la base de datos con el patrón Singleton.
 
-[![Interfaz](capturas/31-codigo-interfaz.png)](capturas/31-codigo-interfaz.png)
-*Figura 31. Interfaz CrudInterface y su implementación en la clase Modelo.*
+La clase `Conexion` tiene el constructor privado, guarda su única instancia en la propiedad estática `$instancia` y la entrega con `obtenerInstancia()`, que la crea solo la primera vez. También bloquea la clonación y la deserialización. Todos los modelos usan esta misma conexión PDO.
 
-[![Validador](capturas/32-codigo-validador.png)](capturas/32-codigo-validador.png)
-*Figura 32. Clase Validador para sanitizar y validar datos.*
+> ✅ **Requisito 11: la conexión se realiza mediante una clase con patrón Singleton.**
 
-[![Estructura MVC](capturas/33-estructura-mvc.png)](capturas/33-estructura-mvc.png)
-*Figura 33. Estructura de carpetas del proyecto con arquitectura MVC.*
+[![Conexión a la base de datos con el patrón Singleton.](capturas/30-codigo-singleton.png)](capturas/30-codigo-singleton.png)
+
+#### Figura 31. Interfaz CrudInterface y su implementación en la clase Modelo.
+
+`CrudInterface` define los métodos listar, obtener, crear, actualizar y eliminar. La clase abstracta `Modelo` la implementa con sentencias preparadas y todos los modelos heredan de ella. El proyecto tiene una segunda interfaz, `ExportadorInterface`, que implementan los exportadores a Excel y CSV.
+
+> ✅ **Requisito 14: uso de una interfaz en el proyecto.**
+
+[![Interfaz CrudInterface y su implementación en la clase Modelo.](capturas/31-codigo-interfaz.png)](capturas/31-codigo-interfaz.png)
+
+#### Figura 32. Clase Validador para sanitizar y validar datos.
+
+`Validador` limpia los datos de entrada según su tipo (quita etiquetas HTML y caracteres de control, normaliza correos y cédulas) y los valida con reglas como `requerido`, `correo`, `cedula`, `password`, `unico` o `existe`, devolviendo un mensaje por cada campo con error. También valida las imágenes subidas.
+
+> ✅ **Requisito 13: clase para sanitizar y validar datos.**
+
+[![Clase Validador para sanitizar y validar datos.](capturas/32-codigo-validador.png)](capturas/32-codigo-validador.png)
+
+#### Figura 33. Estructura de carpetas del proyecto con arquitectura MVC.
+
+El código se organiza en Modelos (`app/Models`, clases que integran las operaciones sobre las tablas), Vistas (`app/Views`) y Controladores (`app/Controllers`). El núcleo (`app/Core`) contiene la conexión, el enrutador, el validador y el manejador de errores, y `public/` es la única carpeta accesible desde el navegador.
+
+> ✅ **Rúbrica: MVC con una estructura ordenada de modelos, conexiones y clases que integran las operaciones en las tablas.**
+
+[![Estructura de carpetas del proyecto con arquitectura MVC.](capturas/33-estructura-mvc.png)](capturas/33-estructura-mvc.png)
 
 ---
 
