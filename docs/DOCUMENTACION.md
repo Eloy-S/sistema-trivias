@@ -2,13 +2,13 @@
 
 **Universidad Tecnológica de Panamá** · Facultad de Ingeniería en Sistemas Computacionales · Departamento de Ingeniería de Software
 **Asignatura:** Desarrollo Web (código 1269) · **Grupo:** 1S3122 · **Período:** II Semestre 2026
-**Integrantes:** _(nombre, cédula)_ · _(nombre, cédula)_ · _(nombre, cédula)_
+**Autores:** Dereck Moreno · Marcos Navarro · Alcibiades Chanis · Eloy Samaniego
 
 | Recurso | Enlace |
 |---|---|
-| Repositorio del proyecto | `https://github.com/<usuario>/<repositorio>` |
-| Backup de la base de datos | `https://github.com/<usuario>/<repositorio>/blob/main/database/trivias_db.sql` |
-| Video explicativo | `https://youtu.be/<id-del-video>` |
+| Repositorio del proyecto | https://github.com/dereckm04/sistema-trivias |
+| Backup de la base de datos | https://github.com/dereckm04/sistema-trivias/blob/main/database/trivias_db.sql |
+| Video explicativo | `https://youtu.be/ID_DEL_VIDEO` _(pendiente)_ |
 
 ---
 
