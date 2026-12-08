@@ -1,483 +1,769 @@
-# 🎮 Sistema de Trivias – TriviaLab
+# 🎮 TriviaLab — Sistema Web de Trivias
 
-**Universidad Tecnológica de Panamá** – Facultad de Ingeniería de Sistemas Computacionales
-**Curso:** Desarrollo Web – Grupo 1S3122 – II Semestre 2026
-**Autores:** Dereck Moreno, Marcos Navarro, Alcibiades Chanis y Eloy Samaniego
+Sistema web interactivo de aprendizaje y evaluación mediante trivias, niveles de dificultad, recompensas y seguimiento del progreso.
+
+<p align="center">
+  <strong>Universidad Tecnológica de Panamá</strong><br>
+  Facultad de Ingeniería de Sistemas Computacionales<br>
+  Desarrollo Web · Grupo 1S3122 · II Semestre 2026
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/jQuery-AJAX-0769AD?style=flat-square&logo=jquery&logoColor=white" alt="jQuery">
+  <img src="https://img.shields.io/badge/Chart.js-Reports-FF6384?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js">
+  <img src="https://img.shields.io/badge/Architecture-MVC-blue?style=flat-square" alt="MVC">
+  <img src="https://img.shields.io/badge/Project-Academic-informational?style=flat-square" alt="Academic Project">
+</p>
 
 ---
 
-## 📑 Contenido
+## 📑 Tabla de contenidos
 
-1. [Introducción y objetivo](#introduccion)
-2. [Tecnologías y requisitos](#tecnologias)
-3. [Funcionalidades implementadas](#funcionalidades)
-4. [Instalación y configuración](#instalacion)
-5. [Base de datos](#base-de-datos)
-6. [Evidencias del funcionamiento](#evidencias)
-7. [Organización del código](#organizacion)
-8. [Autores](#autores)
+1. [Descripción del proyecto](#-1-descripción-del-proyecto)
+2. [Objetivos](#-2-objetivos)
+3. [Tecnologías utilizadas](#-3-tecnologías-utilizadas)
+4. [Funcionalidades](#-4-funcionalidades)
+5. [Requisitos del sistema](#-5-requisitos-del-sistema)
+6. [Instalación y configuración](#-6-instalación-y-configuración)
+7. [Base de datos](#-7-base-de-datos)
+8. [Arquitectura y organización](#-8-arquitectura-y-organización)
+9. [Seguridad y validaciones](#-9-seguridad-y-validaciones)
+10. [Evidencias del funcionamiento](#-10-evidencias-del-funcionamiento)
+11. [Recursos adicionales](#-11-recursos-adicionales)
+12. [Autores](#-12-autores)
 
 ---
 
-<a id="introduccion"></a>
+## 📘 1. Descripción del proyecto
 
-## 1. 📘 Introducción y objetivo
+**TriviaLab** es una aplicación web desarrollada en PHP que permite evaluar y reforzar conocimientos mediante partidas de preguntas interactivas.
 
-TriviaLab es un sistema web de trivias para **capacitación**, desarrollado en PHP con arquitectura **MVC**. Los jugadores se registran en una página pública, eligen un tema (PHP, JavaScript o Laravel) y avanzan por tres niveles de conocimiento: **Principiante → Novato → Experto**. Cada ronda tiene 5 preguntas de opción múltiple o verdadero/falso contra reloj; al aprobar un nivel se gana una insignia con puntos extra y se desbloquea el siguiente. También se puede entrar a un reto escaneando un **código QR**.
+El sistema está orientado a la capacitación y al aprendizaje progresivo. Los jugadores pueden registrarse, seleccionar diferentes temas de conocimiento y avanzar mediante tres niveles de dificultad:
 
-Los usuarios administrativos y operativos gestionan desde un panel los temas, preguntas, premios, avatares, retos QR y noticias, y consultan reportes del avance de cada jugador que se pueden descargar en **Excel**.
+- **Principiante**
+- **Novato**
+- **Experto**
 
-El objetivo es aplicar en un proyecto completo el patrón MVC, el patrón Singleton, las interfaces, la validación y sanitización de datos y el control de errores, haciendo que repasar contenidos sea motivador gracias a los puntos, niveles, premios y ranking.
+Cada partida contiene cinco preguntas de opción múltiple o verdadero/falso, con un tiempo límite para responder. Al completar satisfactoriamente un nivel, el jugador obtiene una insignia, recibe puntos adicionales y desbloquea el siguiente nivel.
 
-| Recurso | Enlace |
+También incorpora acceso a retos mediante códigos QR, rankings, avatares personalizados y un sistema de recompensas.
+
+Por otra parte, dispone de un panel administrativo desde el cual se gestionan los usuarios, temas, preguntas, premios, avatares, retos QR y noticias. Asimismo, permite consultar estadísticas y generar reportes exportables a Excel.
+
+## 🎯 2. Objetivos
+
+El proyecto busca aplicar los conocimientos adquiridos durante el curso de Desarrollo Web mediante la construcción de un sistema funcional que integre:
+
+- Desarrollo de aplicaciones web utilizando PHP.
+- Implementación de arquitectura MVC (Model-View-Controller).
+- Aplicación del patrón de diseño Singleton.
+- Uso de interfaces para establecer contratos entre componentes.
+- Conexión y manipulación de bases de datos relacionales.
+- Validación y sanitización de datos.
+- Gestión de sesiones y autenticación de usuarios.
+- Implementación de mecanismos de seguridad en formularios.
+- Generación de reportes y visualización de estadísticas.
+- Desarrollo de interfaces dinámicas e interactivas.
+
+El propósito es combinar la evaluación de conocimientos con elementos de gamificación que favorezcan la participación, la motivación y el seguimiento del aprendizaje.
+
+---
+
+## 🧰 3. Tecnologías utilizadas
+
+| Tecnología | Aplicación dentro del proyecto |
 |---|---|
-| 🎬 Video explicativo | [https://www.youtube.com/watch?v=qHpwnr4CFY0](https://www.youtube.com/watch?v=qHpwnr4CFY0) |
-| 💾 Backup de la base de datos | [`database/trivias_db.sql`](database/trivias_db.sql) |
-| 📘 Documentación UML | [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md) |
+| PHP 8.1+ | Lógica del servidor y arquitectura MVC. |
+| MySQL / MariaDB | Almacenamiento y gestión de información. |
+| Apache | Servidor web local mediante WAMP o XAMPP. |
+| HTML5 | Estructura de las interfaces. |
+| CSS3 | Diseño y estilos personalizados. |
+| Bootstrap 5 | Diseño responsivo y componentes visuales. |
+| JavaScript ES6+ | Interactividad y lógica del juego. |
+| jQuery | Manipulación del DOM y solicitudes AJAX. |
+| jQuery DataTables | Búsqueda, ordenamiento y paginación de tablas. |
+| Chart.js | Gráficas estadísticas y reportes. |
+| qrcodejs | Generación de códigos QR. |
+| PDO | Conexión y consultas preparadas a la base de datos. |
+| phpMyAdmin | Administración e importación de la base de datos. |
+| Visual Studio Code | Entorno de edición del código fuente. |
+
+Las dependencias JavaScript utilizadas están incluidas localmente en `public/assets/vendor`, por lo que no es necesario descargarlas durante la ejecución del sistema.
 
 ---
 
-<a id="tecnologias"></a>
+## 🚀 4. Funcionalidades
 
-## 2. 🧰 Tecnologías y requisitos
+### 👤 4.1. Gestión de usuarios
 
-| Tecnología | Uso |
+- Autenticación para usuarios administrativos y operativos.
+- Registro, consulta y modificación de usuarios desde el panel.
+- Control de roles y estados de usuario.
+- Validación de campos y formato de correo electrónico.
+- Cédula protegida contra modificaciones.
+- Bloqueo temporal de cinco minutos después de cinco intentos fallidos de autenticación.
+
+### 🎮 4.2. Sistema de trivias
+
+- Registro público de jugadores.
+- Selección de temas de conocimiento.
+- Tres niveles progresivos de dificultad.
+- Preguntas de opción múltiple y verdadero/falso.
+- Cinco preguntas aleatorias por partida.
+- Temporizador y límite de respuesta.
+- Retroalimentación inmediata con explicación de las respuestas.
+- Puntuación adicional por responder rápidamente.
+- Restricción de acceso a niveles avanzados hasta aprobar los anteriores.
+
+Los porcentajes mínimos de aprobación son:
+
+| Nivel | Porcentaje requerido |
+|---|---:|
+| Principiante | 60 % |
+| Novato | 70 % |
+| Experto | 80 % |
+
+### 🏆 4.3. Sistema de recompensas y progreso
+
+- Insignias asociadas a cada tema y nivel.
+- Puntos de bonificación por completar satisfactoriamente un nivel.
+- Vitrina de premios obtenidos y pendientes.
+- Barras de progreso por tema.
+- Ranking global de jugadores.
+- Comparación del avance entre jugadores en temas compartidos.
+- Indicadores visuales del estado de cada nivel.
+
+### 🖼️ 4.4. Gestión de avatares
+
+- Selección de avatares desde un catálogo.
+- Carga de imágenes personalizadas.
+- Modificación de avatares propios.
+- Activación y desactivación mediante el campo `activo`.
+- Conservación de registros sin necesidad de eliminarlos físicamente.
+
+### 📱 4.5. Acceso mediante códigos QR
+
+- Creación de retos QR desde el panel administrativo.
+- Asociación de preguntas, temas y niveles.
+- Generación de códigos QR únicos.
+- Descarga e impresión de códigos.
+- Acceso al reto desde dispositivos móviles.
+- Validación de sesión y disponibilidad del nivel para cada jugador.
+
+### 📊 4.6. Reportes y estadísticas
+
+El sistema permite consultar:
+
+- Total de jugadores registrados.
+- Total de partidas realizadas.
+- Promedio de puntuación.
+- Categoría o tema más popular.
+- Distribución de jugadores por nivel.
+- Porcentaje de avance por jugador, tema y nivel.
+- Tiempo promedio de respuesta.
+- Tiempo transcurrido entre niveles.
+- Historial de partidas.
+
+Los reportes pueden exportarse a formato `.xlsx`, organizados en cuatro hojas:
+
+1. Resumen.
+2. Avance por jugador.
+3. Tiempos entre niveles.
+4. Jugadores.
+
+### 🌐 4.7. Página pública
+
+- Presentación e información general del sistema.
+- Descripción de la importancia de las trivias en procesos de capacitación.
+- Visualización de temas disponibles.
+- Noticias administradas desde el panel.
+- Registro público de jugadores.
+- Formulario de contacto.
+
+### ⭐ 4.8. Calificaciones y sugerencias
+
+- Evaluación de temas y de la aplicación.
+- Opciones de valoración: medio, regular, mucho y bastante.
+- Comentarios de los jugadores.
+- Sugerencias para incorporar nuevos temas.
+- Consulta de resultados desde el panel administrativo.
+
+### ⚙️ 4.9. Administración y control del sistema
+
+- CRUD de usuarios, temas, niveles, preguntas, premios y avatares.
+- Administración de noticias y mensajes de contacto.
+- Gestión de retos QR.
+- Panel principal con indicadores y gráficas.
+- Bitácora de errores.
+- Visualización detallada de excepciones en modo desarrollo.
+
+---
+
+## 💻 5. Requisitos del sistema
+
+Para ejecutar TriviaLab se requiere:
+
+| Requisito | Versión o configuración |
 |---|---|
-| PHP 8.1+ | Lógica del servidor con arquitectura MVC, sin framework |
-| MySQL / MariaDB | Base de datos `trivias_db` (16 tablas) |
-| WampServer / XAMPP | Servidor local Apache + PHP + MySQL |
-| phpMyAdmin | Importar y administrar la base de datos |
-| HTML5 / CSS3 / Bootstrap 5 | Interfaz responsiva con hoja de estilos propia (`app.css`) |
-| JavaScript / jQuery | Lógica del juego (temporizador, respuestas por AJAX, sonidos) |
-| jQuery DataTables | Tablas con búsqueda, orden y paginación en el panel |
-| Chart.js | Gráficas del dashboard y de los reportes |
-| qrcodejs | Generación de los códigos QR de los retos |
-| Visual Studio Code | Editor de código |
+| Sistema operativo | Windows compatible con WAMP o XAMPP |
+| PHP | 8.1 o superior |
+| MySQL / MariaDB | Servidor compatible |
+| Apache | Incluido en WAMP o XAMPP |
+| Extensión PHP | `zip` habilitada |
+| Navegador | Versión actualizada |
+| phpMyAdmin | Para importar y administrar la base de datos |
 
-**Requisitos para ejecutarlo:** WampServer o XAMPP con **PHP 8.1 o superior** y la extensión `zip` activada (para el reporte en Excel), un navegador actualizado y, para probar el QR, un celular conectado a la misma red Wi‑Fi. Todas las librerías vienen incluidas en `public/assets/vendor`, así que **no se necesita Internet**.
+**Nota:** Para probar los códigos QR desde un teléfono móvil, ambos dispositivos deben estar conectados a la misma red Wi-Fi y el servidor debe permitir el acceso desde la red local.
 
 ---
 
-<a id="funcionalidades"></a>
+## ⚙️ 6. Instalación y configuración
 
-## 3. 🛡️ Funcionalidades implementadas
+### 6.1. Instalar el servidor local
 
-- **Login administrativo con control de errores:** campos vacíos, formato de correo, credenciales incorrectas, usuario inactivo y bloqueo de 5 minutos tras 5 intentos fallidos.
-- **Módulo de Registro de Usuarios** (administrativos y operativos): agregar, modificar y consultar, con **jQuery DataTables**. El registro está en el panel, no en el login, y **la cédula no se puede editar**.
-- **CRUD de temas, niveles y preguntas**, con las preguntas alineadas a su tema y nivel de conocimiento.
-- **Niveles progresivos:** no se puede jugar un nivel sin haber aprobado el anterior (60 %, 70 % y 80 % de aciertos).
-- **Tipos de pregunta:** escoger la mejor respuesta o verdadero/falso, con tiempo límite y explicación al responder.
-- **Módulo de premios:** insignia con imagen por cada nivel superado, que suma puntos de bonificación.
-- **Avatares:** cada jugador elige uno del catálogo o sube el suyo; se pueden modificar y **desactivar sin borrarlos** (campo `activo`).
-- **Puntos, avance y ranking:** barras de avance en % por tema y nivel, ranking global y posición frente a otros jugadores en los temas en común.
-- **Acceso por QR** a un set de preguntas.
-- **Imágenes animadas y sonido** según los aciertos: una imagen distinta para 5/5, 4/5, 3/5, 2/5, 1/5 y 0/5.
-- **Reportes:** jugadores que entraron, temas, % de avance por tema‑nivel, tiempo de respuesta, tiempo entre niveles, total de jugadores, total de partidas, promedio de puntuación, categoría popular y distribución por nivel. **Exportación a Excel (.xlsx).**
-- **Página pública** con información del software, importancia de las trivias en capacitaciones, noticias y formulario de contacto.
-- **Calificaciones:** el jugador califica el tema o la aplicación (medio, regular, mucho, bastante) y puede sugerir un tema nuevo.
-- **Conexión con patrón Singleton**, **interfaces** (`CrudInterface`, `ExportadorInterface`) y **clase para sanitizar y validar** datos (`Validador`).
-- **Control de errores:** en modo desarrollo se muestran todos los errores con archivo, línea y traza; además se registran en una bitácora visible desde el panel.
-- **Seguridad:** contraseñas con `password_hash` (bcrypt), sentencias preparadas con PDO, tokens CSRF en todos los formularios y escape de HTML para evitar XSS.
+Instalar WampServer o XAMPP y comprobar que los servicios Apache y MySQL/MariaDB estén funcionando correctamente.
 
----
+### 6.2. Copiar el proyecto
 
-<a id="instalacion"></a>
+Para WampServer, colocar la carpeta del proyecto en:
 
-## 4. ⚙️ Instalación y configuración
-
-### 4.1 Colocar el proyecto en WampServer
-
-1. Instalar WampServer y esperar a que su icono quede en **verde**.
-2. Copiar la carpeta del proyecto en:
-
-```
+```text
 C:\wamp64\www\sistema-trivias
 ```
 
-3. En el icono de WAMP → **PHP → Versión**, elegir **8.1 o superior**.
-4. En el icono de WAMP → **PHP → Extensiones PHP**, activar `zip`.
+Para XAMPP:
 
-> Con XAMPP la carpeta va en `C:\xampp\htdocs\sistema-trivias` y `zip` se activa quitando el `;` de `extension=zip` en `php.ini`.
-
-### 4.2 Preparar la base de datos
-
-En `http://localhost/phpmyadmin` → pestaña **Importar** → elegir [`database/trivias_db.sql`](database/trivias_db.sql) → **Importar**. El script crea la base `trivias_db` con datos de ejemplo:
-
-- 3 temas (PHP, JavaScript, Laravel) y 3 niveles.
-- 63 preguntas con sus opciones.
-- 9 premios y 12 avatares.
-- 2 usuarios administrativos, 5 jugadores con 17 partidas y 2 retos QR.
-
-### 4.3 Configurar la conexión
-
-Los datos de conexión están en `config/config.php`:
-
-- `host`: `127.0.0.1`
-- `puerto`: `3306`. WAMP trae MySQL y MariaDB en puertos distintos (3306, 3307 o 3308); usar el del servidor donde se importó la base.
-- `usuario`: `root`
-- `clave`: vacía (valor por defecto de WAMP y XAMPP)
-- `entorno`: `desarrollo` muestra todos los errores; `produccion` los oculta y solo los registra.
-
-> En un servidor real no se deben publicar credenciales reales en el repositorio.
-
-### 4.4 Acceder al sistema
-
+```text
+C:\xampp\htdocs\sistema-trivias
 ```
+
+### 6.3. Configurar PHP
+
+Comprobar que la versión de PHP sea 8.1 o superior.
+
+Habilitar la extensión `zip`, necesaria para la generación de reportes Excel.
+
+En XAMPP, se puede habilitar desde `php.ini`, quitando el punto y coma de la directiva correspondiente:
+
+```ini
+extension=zip
+```
+
+### 6.4. Importar la base de datos
+
+1. Iniciar Apache y MySQL/MariaDB.
+2. Abrir phpMyAdmin:
+
+   ```text
+   http://localhost/phpmyadmin
+   ```
+
+3. Seleccionar la opción **Importar**.
+4. Elegir el archivo:
+
+   ```text
+   database/trivias_db.sql
+   ```
+
+5. Ejecutar la importación.
+
+El script contiene la estructura de la base de datos y registros de ejemplo.
+
+### 6.5. Configurar la conexión
+
+Editar el archivo:
+
+```text
+config/config.php
+```
+
+Verificar los parámetros de conexión:
+
+| Parámetro | Valor predeterminado |
+|---|---|
+| Host | `127.0.0.1` |
+| Puerto | `3306` |
+| Base de datos | `trivias_db` |
+| Usuario | `root` |
+| Contraseña | Vacía |
+
+**Importante:** El puerto debe coincidir con el utilizado por el servicio MySQL o MariaDB donde se importó la base de datos.
+
+El parámetro de entorno permite seleccionar el comportamiento de los errores:
+
+- `desarrollo`: muestra información detallada de los errores.
+- `produccion`: oculta los detalles técnicos y conserva el registro de errores.
+
+### 6.6. Ejecutar el sistema
+
+Abrir en el navegador:
+
+```text
 http://localhost/sistema-trivias/public/
 ```
 
-El panel administrativo está en `index.php?r=admin/login`.
+Para acceder al panel administrativo:
+
+```text
+http://localhost/sistema-trivias/public/index.php?r=admin/login
+```
+
+### 6.7. Credenciales de prueba
+
+El proyecto incluye usuarios de ejemplo para comprobar los diferentes perfiles:
 
 | Rol | Usuario | Contraseña |
 |---|---|---|
-| Administrativo | admin@trivias.com | `Admin123*` |
-| Operativo | operador@trivias.com | `Operador123*` |
-| Jugador | ana, luis, maria, carlos o sofia | `Jugador123*` |
+| Administrativo | `admin@trivias.com` | `Admin123*` |
+| Operativo | `operador@trivias.com` | `Operador123*` |
+| Jugador | `ana`, `luis`, `maria`, `carlos` o `sofia` | `Jugador123*` |
 
-Para probar el QR desde el celular, abrir el sistema con la IP de la computadora (ej. `http://192.168.1.15/sistema-trivias/public/`) y, en WAMP, cambiar `Require local` por `Require all granted` en `httpd-vhosts.conf`.
+Estas credenciales corresponden a los registros de demostración incluidos en el respaldo de la base de datos.
+
+**Advertencia:** Son credenciales de prueba. No deben utilizarse en un entorno de producción.
+
+### 6.8. Acceso desde dispositivos móviles mediante QR
+
+Para probar los retos QR desde un teléfono:
+
+1. Identificar la dirección IP local de la computadora.
+2. Utilizar esa dirección para acceder al sistema desde el teléfono.
+3. Comprobar que ambos dispositivos estén conectados a la misma red.
+4. Verificar la configuración de acceso de Apache.
+
+Ejemplo de dirección:
+
+```text
+http://192.168.1.15/sistema-trivias/public/
+```
+
+En WampServer, puede ser necesario modificar la directiva `Require local` por `Require all granted` en la configuración correspondiente del servidor virtual.
+
+Esta modificación debe limitarse a un entorno de pruebas controlado y acompañarse de las restricciones de red apropiadas.
 
 ---
 
-<a id="base-de-datos"></a>
+## 🗄️ 7. Base de datos
 
-## 5. 🗄️ Base de datos
+TriviaLab utiliza una base de datos relacional denominada `trivias_db`, compuesta por 16 tablas relacionadas mediante llaves foráneas.
 
-| Tabla | Propósito |
+| Tabla | Descripción |
 |---|---|
-| `usuarios` | Usuarios administrativos y operativos (cédula única y no editable) |
-| `jugadores` | Jugadores registrados en la página pública y sus puntos |
-| `avatares` | Catálogo de avatares e imágenes subidas por jugadores, con campo `activo` |
-| `temas` | Temas de trivia (PHP, JavaScript, Laravel…) |
-| `niveles` | Principiante, Novato y Experto, con su orden y % para aprobar |
-| `preguntas` | Preguntas alineadas a un tema y un nivel |
-| `opciones` | Opciones de cada pregunta, una marcada como correcta |
-| `premios` | Insignia con imagen y puntos por cada tema‑nivel |
-| `jugador_premios` | Premios ganados por cada jugador |
-| `partidas` | Cada ronda jugada: aciertos, puntaje, %, inicio, fin y duración |
-| `respuestas` | Cada respuesta con su tiempo en milisegundos |
-| `qr_sets` / `qr_set_preguntas` | Retos QR y sus preguntas |
-| `calificaciones` | Valoración del tema o de la aplicación y temas sugeridos |
-| `noticias` / `contactos` | Contenido y mensajes de la página pública |
+| `usuarios` | Usuarios administrativos y operativos. |
+| `jugadores` | Información de los jugadores y puntos acumulados. |
+| `avatares` | Catálogo y avatares personalizados. |
+| `temas` | Categorías de conocimiento. |
+| `niveles` | Niveles de dificultad y porcentajes de aprobación. |
+| `preguntas` | Preguntas asociadas a temas y niveles. |
+| `opciones` | Opciones de respuesta de cada pregunta. |
+| `premios` | Insignias y puntos de bonificación. |
+| `jugador_premios` | Premios obtenidos por los jugadores. |
+| `partidas` | Historial y resultados de las partidas. |
+| `respuestas` | Respuestas individuales y tiempos registrados. |
+| `qr_sets` | Retos creados mediante códigos QR. |
+| `qr_set_preguntas` | Relación entre retos QR y preguntas. |
+| `calificaciones` | Valoraciones y sugerencias de los jugadores. |
+| `noticias` | Noticias publicadas en la página pública. |
+| `contactos` | Mensajes enviados mediante el formulario de contacto. |
 
-Todas las tablas usan **InnoDB** con llaves foráneas para mantener la integridad referencial, y se usa **borrado lógico** (`activo`) en lugar de eliminar registros importantes. El diagrama entidad‑relación y el diccionario de datos completo están en la [documentación](docs/DOCUMENTACION.md#8-base-de-datos).
+### Características de la base de datos
+
+- Motor de almacenamiento InnoDB.
+- Integridad referencial mediante llaves foráneas.
+- Relaciones entre usuarios, jugadores, partidas, preguntas y recompensas.
+- Uso de estados mediante el campo `activo` para determinados registros.
+- Registro del tiempo de respuesta y duración de las partidas.
+
+El diagrama entidad-relación y el diccionario de datos se encuentran en:
+
+```text
+docs/DOCUMENTACION.md
+```
 
 ---
 
-<a id="evidencias"></a>
-
-## 6. 🖼️ Evidencias del funcionamiento
-
-Cada captura muestra una parte del sistema funcionando, explica qué se ve y qué requisito de la rúbrica cumple.
-
-### 6.1 Página pública y registro
-
-#### Figura 1. Página pública con la información del software y los temas disponibles.
-
-Es la primera pantalla que ve cualquier visitante, sin iniciar sesión. Presenta qué es TriviaLab, una pregunta de ejemplo y cifras reales tomadas de la base de datos (jugadores, partidas, preguntas e insignias ganadas). Más abajo se describen las funciones del software y los temas disponibles.
-
-> ✅ **Requisito 17: página pública con información del software.**
-
-[![Página pública con la información del software y los temas disponibles.](capturas/01-inicio.png)](capturas/01-inicio.png)
-
-#### Figura 2. Importancia de las trivias en las capacitaciones.
-
-Sección que explica por qué un sistema de trivias sirve para capacitar: aprendizaje activo, retroalimentación inmediata, motivación, medición del avance, sesiones cortas y sana competencia. Debajo aparecen las noticias, que el administrador publica desde el panel.
-
-> ✅ **Requisito 17: importancia de tener un sistema de trivias para capacitaciones y noticias sobre este tipo de aplicación.**
-
-[![Importancia de las trivias en las capacitaciones.](capturas/02-importancia-noticias.png)](capturas/02-importancia-noticias.png)
-
-#### Figura 3. Formulario de contacto.
-
-Muestra los datos de contacto y un formulario. El mensaje se valida (nombre, correo válido, asunto y mensaje con largo mínimo), se guarda en la tabla `contactos` y el administrador lo lee en *Panel → Mensajes*.
-
-> ✅ **Requisito 17: contactos en la página pública.**
-
-[![Formulario de contacto.](capturas/03-contacto.png)](capturas/03-contacto.png)
-
-#### Figura 4. Registro público del jugador con elección de avatar.
-
-Cualquier persona crea su cuenta de jugador con nombre, alias, correo y contraseña segura, y elige un avatar del catálogo. Si un dato no es válido o el alias o el correo ya existen, el formulario muestra el error bajo el campo. Al registrarse entra directo a su panel.
-
-> ✅ **Requisito 19: página pública donde los usuarios se registran para jugar.**
-
-[![Registro público del jugador con elección de avatar.](capturas/04-registro-jugador.png)](capturas/04-registro-jugador.png)
-
-### 6.2 Experiencia del jugador
-
-#### Figura 5. Panel del jugador con puntos y barras de avance en % por tema y nivel.
-
-Arriba se ven el avatar, los puntos acumulados, la posición en el ranking y las insignias. Cada tema tiene una barra con el % de avance (niveles aprobados de 3) y etiquetas del estado de cada nivel: aprobado ✔, disponible ▶ o bloqueado 🔒. Abajo están las últimas partidas con aciertos y resultado.
-
-> ✅ **Requisito 8: el jugador ve sus puntos y una barra de alcance en % con respecto al tema y al nivel.**
-
-[![Panel del jugador con puntos y barras de avance en % por tema y nivel.](capturas/05-panel-jugador.png)](capturas/05-panel-jugador.png)
-
-#### Figura 6. Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.
-
-Al entrar a un tema se muestran sus niveles. Solo el primero está disponible; los demás tienen candado y el botón Jugar no aparece. Los niveles se van mostrando conforme avanza: el que está más adelante aparece como «???». El bloqueo también se verifica en el servidor, por lo que no se puede saltar ni escribiendo la dirección a mano.
-
-> ✅ **Requisito 4: el jugador no pasa a un nivel avanzado sin pasar el básico. Requisito 19: los niveles se muestran conforme avanza.**
-
-[![Los niveles Novato y Experto permanecen bloqueados hasta aprobar el anterior.](capturas/06-niveles-bloqueados.png)](capturas/06-niveles-bloqueados.png)
-
-#### Figura 7. Pregunta de opción múltiple con temporizador.
-
-Cada partida tiene 5 preguntas al azar del tema y nivel elegidos. Arriba están el tema, el nivel, el contador de preguntas, los puntos y un reloj circular con la cuenta regresiva. Las opciones aparecen en orden aleatorio y el navegador nunca recibe cuál es la correcta.
-
-> ✅ **Requisito 6: pregunta de escoger la mejor respuesta. Requisito 9: preguntas alineadas al tema y al nivel.**
-
-[![Pregunta de opción múltiple con temporizador.](capturas/07-pregunta-opcion-multiple.png)](capturas/07-pregunta-opcion-multiple.png)
-
-#### Figura 8. Pregunta de verdadero o falso con su corrección y explicación.
-
-Las preguntas de verdadero o falso se muestran con dos botones grandes. Al responder, el servidor corrige: la opción correcta se pinta en verde (o la elegida en rojo si falló), suena un efecto y se muestra la explicación. Responder rápido da puntos extra.
-
-> ✅ **Requisito 6: el tipo de pregunta puede variar (opción múltiple o verdadero/falso).**
-
-[![Pregunta de verdadero o falso con su corrección y explicación.](capturas/08-pregunta-verdadero-falso.png)](capturas/08-pregunta-verdadero-falso.png)
-
-#### Figura 9. Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.
-
-Al terminar se muestra una imagen animada según los aciertos; con 5/5 es un trofeo con confeti y sonido de victoria. Como el jugador aprobó, gana la insignia del nivel con sus puntos de bonificación y se desbloquea el siguiente. A la derecha está el repaso de cada respuesta con su tiempo.
-
-> ✅ **Requisito 16: imagen con movimiento distinta según las preguntas contestadas. Requisito 5: el premio corresponde al éxito del nivel y suma puntos.**
-
-[![Resultado 5/5: trofeo animado, insignia ganada y siguiente nivel desbloqueado.](capturas/09-resultado-5de5.png)](capturas/09-resultado-5de5.png)
-
-#### Figura 10. Con pocos aciertos se muestra una imagen animada diferente.
-
-Con 0/5 aparece una nube con lluvia y un arcoíris animado y el mensaje «¡No te rindas!». Hay una imagen distinta para cada resultado: 5/5 trofeo, 4/5 medalla, 3/5 cohete, 2/5 bombilla, 1/5 tortuga y 0/5 nube. Como no alcanzó el % mínimo, se le indica cuánto necesita para aprobar.
-
-> ✅ **Requisito 16: si es 5/5 una imagen, si es 4/5 otra, y así sucesivamente.**
-
-[![Con pocos aciertos se muestra una imagen animada diferente.](capturas/10-resultado-bajo.png)](capturas/10-resultado-bajo.png)
-
-#### Figura 11. Ranking global, avance de otros jugadores y posición en los temas en común.
-
-A la izquierda, el ranking global por puntos con podio. A la derecha, una tabla por tema con el avance de cada jugador; el jugador resaltado es quien inició sesión, con su posición («#1 de 4»). Los temas que también jugó aparecen marcados como «Tema en común».
-
-> ✅ **Requisito 8: el jugador puede ver el avance de otros jugadores y su posición frente a temas comunes.**
-
-[![Ranking global, avance de otros jugadores y posición en los temas en común.](capturas/11-ranking.png)](capturas/11-ranking.png)
-
-#### Figura 12. Vitrina de premios del jugador.
-
-Muestra todas las insignias del sistema, una por tema y nivel. Las ganadas aparecen a color con la fecha en que se obtuvieron; las pendientes, en gris como bloqueadas. Sirve como motivación para completar la colección.
-
-> ✅ **Requisito 5: los premios incluyen una imagen y sirven como motor de motivación.**
-
-[![Vitrina de premios del jugador.](capturas/12-vitrina-premios.png)](capturas/12-vitrina-premios.png)
-
-#### Figura 13. Avatares propios: crear, modificar y activar o desactivar sin borrarlos.
-
-El jugador elige un avatar del catálogo o sube su propia imagen. En «Mis avatares personalizados» puede modificarlos (lápiz) y desactivarlos o activarlos (ojo). Un avatar inactivo deja de usarse pero no se borra de la base de datos.
-
-> ✅ **Requisito 7: módulo para agregar una imagen, modificarla y un campo «Activo» que desactiva su uso sin borrarla.**
-
-[![Avatares propios: crear, modificar y activar o desactivar sin borrarlos.](capturas/13-perfil-avatar.png)](capturas/13-perfil-avatar.png)
-
-#### Figura 14. Calificación del tema o la aplicación y sugerencia de un tema nuevo.
-
-El jugador elige qué calificar (la aplicación o un tema) y qué tanto le gustó jugar: medio, regular, mucho o bastante. Puede escribir su opinión del tema y sugerir un tema nuevo en el cuadro de texto. Las respuestas llegan al panel en *Calificaciones*.
-
-> ✅ **Requisito 18: evaluar el tema y la aplicación, y proponer otro tema en un cuadro de texto.**
-
-[![Calificación del tema o la aplicación y sugerencia de un tema nuevo.](capturas/14-calificar.png)](capturas/14-calificar.png)
-
-### 6.3 Acceso por código QR
-
-#### Figura 15. Reto QR generado desde el panel administrativo.
-
-El administrador crea un reto eligiendo tema, nivel y las preguntas del set. El sistema genera un código único y su QR, que se puede descargar en PNG o imprimir. Al lado se ven el enlace del reto y la lista de preguntas incluidas.
-
-> ✅ **Requisito 10: con el QR se accede a un set de preguntas.**
-
-[![Reto QR generado desde el panel administrativo.](capturas/25-qr-generado.png)](capturas/25-qr-generado.png)
-
-#### Figura 16. Reto abierto desde el celular después de escanear el código.
-
-Al escanear el QR con el celular se abre el reto. Si no hay sesión, el sistema pide iniciar sesión y luego vuelve solo al reto. Se muestran el tema, el nivel y la cantidad de preguntas; si el nivel del reto está bloqueado para ese jugador, se le avisa.
-
-> ✅ **Requisito 10: acceso por QR. Requisito 19: el jugador puede entrar a jugar por QR.**
-
-[![Reto abierto desde el celular después de escanear el código.](capturas/15-qr-celular.png)](capturas/15-qr-celular.png)
-
-### 6.4 Panel administrativo
-
-#### Figura 17. Control de errores del login: credenciales incorrectas e intentos restantes.
-
-El login del panel valida los campos y muestra mensajes claros bajo cada uno. Con una contraseña incorrecta indica cuántos intentos quedan; a los 5 intentos fallidos bloquea el acceso por 5 minutos. También avisa si el usuario está desactivado. El registro de usuarios no aparece en esta pantalla.
-
-> ✅ **Requisito 1: login con control de errores.**
-
-[![Control de errores del login: credenciales incorrectas e intentos restantes.](capturas/16-login-errores.png)](capturas/16-login-errores.png)
-
-#### Figura 18. Dashboard con indicadores y gráficas.
-
-Al entrar al panel se ven los indicadores principales (total de jugadores, total de partidas, promedio de puntuación y categoría popular), una gráfica de en qué nivel está cada jugador, las partidas por tema y las últimas partidas jugadas. El menú lateral da acceso a todos los módulos.
-
-> ✅ **Requisito 15: resumen de totales y de la categoría popular.**
-
-[![Dashboard con indicadores y gráficas.](capturas/17-dashboard.png)](capturas/17-dashboard.png)
-
-#### Figura 19. Módulo de Registro de Usuarios con jQuery DataTables.
-
-Listado de los usuarios administrativos y operativos con cédula, nombre, correo, rol, estado y último acceso. La tabla usa jQuery DataTables: buscador, orden por columna y paginación. Desde aquí se registran usuarios nuevos y se consultan, modifican o desactivan.
-
-> ✅ **Requisitos 1 y 2: módulo de usuarios con agregar, modificar y consultar, ubicado en la sección de Usuarios y no en el login, con jQuery DataTable.**
-
-[![Módulo de Registro de Usuarios con jQuery DataTables.](capturas/18-usuarios-datatable.png)](capturas/18-usuarios-datatable.png)
-
-#### Figura 20. Al modificar un usuario la cédula no se puede editar.
-
-En el formulario de modificar, la cédula aparece bloqueada con el aviso «La cédula no se puede editar». Además, si alguien altera el formulario para enviar otra cédula, el servidor rechaza el cambio y el modelo descarta ese campo.
-
-> ✅ **Requisito 1: no se puede editar la cédula.**
-
-[![Al modificar un usuario la cédula no se puede editar.](capturas/19-usuario-cedula-bloqueada.png)](capturas/19-usuario-cedula-bloqueada.png)
-
-#### Figura 21. CRUD de temas.
-
-Lista de temas (PHP, JavaScript, Laravel) con su descripción, la cantidad de preguntas y partidas y su estado. Se pueden crear temas nuevos, editarlos, desactivarlos o eliminarlos, y agregarles preguntas directamente. Los temas ya no se cargan solo desde la base de datos: tienen su propio módulo.
-
-> ✅ **Requisito 3: módulo para crear temas y las preguntas relacionadas.**
-
-[![CRUD de temas.](capturas/20-temas.png)](capturas/20-temas.png)
-
-#### Figura 22. Preguntas alineadas y filtradas por tema y nivel.
-
-El listado de preguntas se filtra por tema y por nivel; aquí se ven las de PHP nivel Novato. Cada pregunta indica su tipo, puntos, tiempo límite y estado, y se puede editar, activar o desactivar y eliminar.
-
-> ✅ **Requisito 3: preguntas relacionadas a los temas. Requisito 9: preguntas alineadas al nivel de conocimiento y al tema.**
-
-[![Preguntas alineadas y filtradas por tema y nivel.](capturas/21-preguntas-filtradas.png)](capturas/21-preguntas-filtradas.png)
-
-#### Figura 23. Formulario de pregunta con tipo y opción correcta.
-
-Al crear o editar una pregunta se eligen el tema, el nivel y el tipo. En opción múltiple se escriben de 2 a 6 opciones y se marca la correcta; en verdadero o falso solo se indica si la afirmación es verdadera o falsa. También se define la explicación, los puntos y el tiempo límite.
-
-> ✅ **Requisito 6: tipos de pregunta variables.**
-
-[![Formulario de pregunta con tipo y opción correcta.](capturas/22-formulario-pregunta.png)](capturas/22-formulario-pregunta.png)
-
-#### Figura 24. Premios con imagen, nivel y puntos de bonificación.
-
-Cada premio pertenece a un tema y a un nivel, tiene su imagen y los puntos extra que suma al obtenerlo. Se otorga automáticamente la primera vez que el jugador aprueba ese nivel; la tarjeta indica cuántas veces se ha otorgado.
-
-> ✅ **Requisito 5: módulo de premios con imagen, correspondiente al éxito de un nivel y con puntos.**
-
-[![Premios con imagen, nivel y puntos de bonificación.](capturas/23-premios.png)](capturas/23-premios.png)
-
-#### Figura 25. CRUD de avatares con el campo Activo.
-
-Catálogo de avatares con su imagen, origen (catálogo o subido por un jugador), cuántos jugadores lo usan y su estado. El botón del ojo activa o desactiva cada avatar; uno inactivo no se puede elegir, pero sigue guardado en la base de datos.
-
-> ✅ **Requisito 7: CRUD de avatar con campo «Activo» para desactivarlo sin borrarlo.**
-
-[![CRUD de avatares con el campo Activo.](capturas/24-avatares-activo.png)](capturas/24-avatares-activo.png)
-
-### 6.5 Reportes y control de errores
-
-#### Figura 26. Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.
-
-Arriba: total de jugadores, total de partidas, promedio de puntuación, categoría popular y tiempo promedio de respuesta. Las gráficas muestran la distribución de jugadores por nivel (en los datos de ejemplo: 3 principiantes, 1 novato y 1 experto) y la popularidad de cada tema. La tabla detalla, por jugador y tema, el nivel actual, el % de avance, el tiempo promedio que tarda en responder y el tiempo entre un nivel y otro.
-
-> ✅ **Requisito 15: reporte de jugadores con temas, % de avance, tiempos, totales, categoría popular y distribución por nivel.**
-
-[![Reportes: totales, promedio, categoría popular, distribución por nivel y tiempos entre niveles.](capturas/26-reportes.png)](capturas/26-reportes.png)
-
-#### Figura 27. Reporte descargado en Excel, hoja «Avance por jugador».
-
-El botón «Descargar reporte en Excel» genera un archivo `.xlsx` con cuatro hojas: Resumen, Avance por jugador, Tiempos entre niveles y Jugadores. Aquí se ve la hoja de avance con el nivel actual, el % por tema, los puntos y los tiempos de cada jugador.
-
-> ✅ **Requisito 15: un reporte en Excel de los jugadores y su avance.**
-
-[![Reporte descargado en Excel, hoja «Avance por jugador».](capturas/27-excel.png)](capturas/27-excel.png)
-
-#### Figura 28. Calificaciones de los jugadores y temas sugeridos.
-
-Resume cuántas veces se calificó cada tema y la aplicación con cada valoración, y lista los temas nuevos que sugieren los jugadores. Abajo está el detalle de cada calificación con su comentario.
-
-> ✅ **Requisito 18: resultados de la evaluación de temas y de la aplicación.**
-
-[![Calificaciones de los jugadores y temas sugeridos.](capturas/28-calificaciones.png)](capturas/28-calificaciones.png)
-
-#### Figura 29. En modo desarrollo se muestra el error con su archivo, línea, código y traza.
-
-Como el sistema está en fase de desarrollo, cualquier error se muestra completo: tipo, mensaje, archivo, línea, el fragmento de código resaltado y la traza. Aquí se provocó a propósito un error de SQL desde *Bitácora de errores*. Todos los errores además quedan registrados en `storage/logs/errores.log`.
-
-> ✅ **Requisito 12: control de errores que permite ver todos los errores en la fase de desarrollo.**
-
-[![En modo desarrollo se muestra el error con su archivo, línea, código y traza.](capturas/29-error-desarrollo.png)](capturas/29-error-desarrollo.png)
-
-### 6.6 Código
-
-#### Figura 30. Conexión a la base de datos con el patrón Singleton.
-
-La clase `Conexion` tiene el constructor privado, guarda su única instancia en la propiedad estática `$instancia` y la entrega con `obtenerInstancia()`, que la crea solo la primera vez. También bloquea la clonación y la deserialización. Todos los modelos usan esta misma conexión PDO.
-
-> ✅ **Requisito 11: la conexión se realiza mediante una clase con patrón Singleton.**
-
-[![Conexión a la base de datos con el patrón Singleton.](capturas/30-codigo-singleton.png)](capturas/30-codigo-singleton.png)
-
-#### Figura 31. Interfaz CrudInterface y su implementación en la clase Modelo.
-
-`CrudInterface` define los métodos listar, obtener, crear, actualizar y eliminar. La clase abstracta `Modelo` la implementa con sentencias preparadas y todos los modelos heredan de ella. El proyecto tiene una segunda interfaz, `ExportadorInterface`, que implementan los exportadores a Excel y CSV.
-
-> ✅ **Requisito 14: uso de una interfaz en el proyecto.**
-
-[![Interfaz CrudInterface y su implementación en la clase Modelo.](capturas/31-codigo-interfaz.png)](capturas/31-codigo-interfaz.png)
-
-#### Figura 32. Clase Validador para sanitizar y validar datos.
-
-`Validador` limpia los datos de entrada según su tipo (quita etiquetas HTML y caracteres de control, normaliza correos y cédulas) y los valida con reglas como `requerido`, `correo`, `cedula`, `password`, `unico` o `existe`, devolviendo un mensaje por cada campo con error. También valida las imágenes subidas.
-
-> ✅ **Requisito 13: clase para sanitizar y validar datos.**
-
-[![Clase Validador para sanitizar y validar datos.](capturas/32-codigo-validador.png)](capturas/32-codigo-validador.png)
-
-#### Figura 33. Estructura de carpetas del proyecto con arquitectura MVC.
-
-El código se organiza en Modelos (`app/Models`, clases que integran las operaciones sobre las tablas), Vistas (`app/Views`) y Controladores (`app/Controllers`). El núcleo (`app/Core`) contiene la conexión, el enrutador, el validador y el manejador de errores, y `public/` es la única carpeta accesible desde el navegador.
-
-> ✅ **Rúbrica: MVC con una estructura ordenada de modelos, conexiones y clases que integran las operaciones en las tablas.**
-
-[![Estructura de carpetas del proyecto con arquitectura MVC.](capturas/33-estructura-mvc.png)](capturas/33-estructura-mvc.png)
-
----
-
-<a id="organizacion"></a>
-
-## 7. 🧩 Organización del código
-
-El proyecto sigue el patrón **MVC** con un **Front Controller**: todas las peticiones entran por `public/index.php`, el enrutador busca la ruta en `routes/web.php`, el controlador valida los datos, usa los modelos y muestra una vista.
-
-| Archivo o componente | Responsabilidad |
+## 🏗️ 8. Arquitectura y organización
+
+El proyecto implementa el patrón arquitectónico **MVC (Model-View-Controller)** y utiliza un **Front Controller** como punto de entrada principal.
+
+El flujo general de ejecución es:
+
+1. El usuario realiza una solicitud desde el navegador.
+2. La solicitud llega a `public/index.php`.
+3. El enrutador identifica la ruta correspondiente.
+4. El controlador procesa la solicitud y valida los datos.
+5. El modelo ejecuta las operaciones necesarias sobre la base de datos.
+6. El controlador devuelve la vista correspondiente.
+
+### Estructura principal del proyecto
+
+```text
+sistema-trivias/
+│
+├── app/
+│   ├── Controllers/
+│   │   ├── Admin/
+│   │   ├── Publico/
+│   │   └── Jugador/
+│   │
+│   ├── Core/
+│   │   ├── Conexion.php
+│   │   ├── Validador.php
+│   │   ├── ManejadorErrores.php
+│   │   └── ExportadorXlsx.php
+│   │
+│   ├── Interfaces/
+│   │   ├── CrudInterface.php
+│   │   └── ExportadorInterface.php
+│   │
+│   ├── Models/
+│   │
+│   └── Views/
+│
+├── config/
+│   └── config.php
+│
+├── database/
+│   └── trivias_db.sql
+│
+├── docs/
+│   ├── DOCUMENTACION.md
+│   └── capturas/
+│
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   ├── js/
+│   │   ├── img/
+│   │   └── vendor/
+│   │
+│   └── index.php
+│
+├── routes/
+│   └── web.php
+│
+└── storage/
+    └── logs/
+        └── errores.log
+```
+
+### Componentes principales
+
+| Componente | Responsabilidad |
 |---|---|
-| `public/index.php` | Front Controller: punto de entrada único del sistema |
-| `routes/web.php` | Tabla de rutas (`index.php?r=modulo/accion`) |
-| `app/Core/Conexion.php` | Conexión PDO con patrón **Singleton** |
-| `app/Core/Validador.php` | Sanitización y validación de datos e imágenes |
-| `app/Core/ManejadorErrores.php` | Control de errores, página de detalle y bitácora |
-| `app/Interfaces/` | `CrudInterface` (modelos) y `ExportadorInterface` (Excel/CSV) |
-| `app/Models/` | Clase abstracta `Modelo` y modelos de cada tabla; `Partida` contiene las reglas del juego y `Reporte` las estadísticas |
-| `app/Controllers/` | Controladores públicos, del jugador y del panel (`Admin/`) |
-| `app/Views/` | Plantillas por módulo y layouts público, jugador y admin |
-| `app/Core/ExportadorXlsx.php` | Genera el reporte `.xlsx` sin librerías externas |
-| `public/assets/` | CSS propio, JavaScript del juego, imágenes animadas y librerías locales |
-| `database/trivias_db.sql` | Script de creación y backup de la base de datos |
-| `docs/` | Documentación UML y capturas |
+| `public/index.php` | Punto de entrada único (Front Controller). |
+| `routes/web.php` | Definición y administración de rutas. |
+| `app/Core/Conexion.php` | Administración de la conexión PDO mediante Singleton. |
+| `app/Core/Validador.php` | Sanitización y validación de entradas. |
+| `app/Core/ManejadorErrores.php` | Gestión y registro de errores. |
+| `app/Interfaces/` | Definición de contratos para modelos y exportadores. |
+| `app/Models/` | Acceso a datos y lógica de los modelos. |
+| `app/Controllers/` | Procesamiento de solicitudes y coordinación de operaciones. |
+| `app/Views/` | Interfaces y plantillas del sistema. |
+| `app/Core/ExportadorXlsx.php` | Generación de reportes en formato Excel. |
+| `public/assets/` | Recursos visuales, scripts y dependencias locales. |
+| `database/` | Respaldo y estructura de la base de datos. |
+| `docs/` | Documentación técnica y evidencias. |
+
+### Patrones y componentes de diseño
+
+**Singleton:** la clase `Conexion` mantiene una única instancia de conexión PDO, evitando la creación innecesaria de múltiples conexiones desde los modelos.
+
+**Interfaces:** se utilizan `CrudInterface` y `ExportadorInterface` para establecer contratos de implementación para las operaciones CRUD y la exportación de información.
+
+**Clase abstracta Modelo:** centraliza operaciones comunes y permite que los modelos específicos reutilicen funcionalidades.
+
+**Front Controller:** centraliza la recepción de solicitudes y facilita la administración de rutas.
 
 ---
 
-<a id="autores"></a>
+## 🔐 9. Seguridad y validaciones
 
-## 8. 🎓 Autores
+Se implementan diferentes mecanismos para proteger la información y controlar las operaciones del sistema.
 
-- **Dereck Moreno**
-- **Marcos Navarro**
-- **Alcibiades Chanis**
-- **Eloy Samaniego**
+| Mecanismo | Implementación |
+|---|---|
+| Hash de contraseñas | `password_hash()` con bcrypt. |
+| Verificación de contraseñas | `password_verify()`. |
+| Consultas SQL | Sentencias preparadas mediante PDO. |
+| Protección CSRF | Tokens en los formularios. |
+| Prevención de XSS | Escape de contenido HTML antes de mostrarlo. |
+| Validación de entradas | Clase centralizada `Validador`. |
+| Control de autenticación | Validación de credenciales y bloqueo temporal. |
+| Gestión de errores | Registro de excepciones y errores en bitácora. |
+| Estados de registros | Uso del campo `activo` en los módulos correspondientes. |
+| Protección de cédula | Restricción de modificaciones desde el servidor y la interfaz. |
 
-Universidad Tecnológica de Panamá – Desarrollo Web – II Semestre 2026
+### Control de errores
+
+El sistema dispone de dos comportamientos según el entorno configurado:
+
+- **Desarrollo:** permite visualizar información detallada de los errores, incluyendo tipo, mensaje, archivo, línea y traza.
+- **Producción:** evita mostrar detalles internos al usuario y conserva los registros para su revisión.
+
+La bitácora se encuentra en:
+
+```text
+storage/logs/errores.log
+```
+
+---
+
+## 🖼️ 10. Evidencias del funcionamiento
+
+Las siguientes capturas documentan las principales interfaces, funcionalidades y componentes técnicos implementados en TriviaLab.
+
+### 10.1. Página pública y registro
+
+**Figura 1. Página principal del sistema.**
+
+Presentación de TriviaLab, información general y temas disponibles.
+
+![Página pública](capturas/01-inicio.png)
+
+**Figura 2. Importancia de las trivias en las capacitaciones.**
+
+Información sobre aprendizaje activo, motivación, retroalimentación y noticias.
+
+![Importancia y noticias](capturas/02-importancia-noticias.png)
+
+**Figura 3. Formulario de contacto.**
+
+Formulario público para enviar mensajes al administrador.
+
+![Contacto](capturas/03-contacto.png)
+
+**Figura 4. Registro público de jugadores.**
+
+Creación de cuentas y selección de avatar.
+
+![Registro](capturas/04-registro-jugador.png)
+
+### 10.2. Experiencia del jugador
+
+**Figura 5. Panel principal del jugador.**
+
+Visualización de puntos, insignias, ranking y progreso.
+
+![Panel jugador](capturas/05-panel-jugador.png)
+
+**Figura 6. Bloqueo progresivo de niveles.**
+
+Restricción de acceso a niveles avanzados hasta aprobar el anterior.
+
+![Niveles](capturas/06-niveles-bloqueados.png)
+
+**Figura 7. Pregunta de opción múltiple con temporizador.**
+
+Interfaz de partida y selección de respuestas.
+
+![Opción múltiple](capturas/07-pregunta-opcion-multiple.png)
+
+**Figura 8. Pregunta de verdadero o falso.**
+
+Corrección automática y explicación de la respuesta.
+
+![Verdadero o falso](capturas/08-pregunta-verdadero-falso.png)
+
+**Figura 9. Resultado satisfactorio de una partida.**
+
+Insignia obtenida, puntos de bonificación y desbloqueo del siguiente nivel.
+
+![Resultado positivo](capturas/09-resultado-5de5.png)
+
+**Figura 10. Resultado de una partida con pocos aciertos.**
+
+Retroalimentación visual según el resultado obtenido.
+
+![Resultado bajo](capturas/10-resultado-bajo.png)
+
+**Figura 11. Ranking y comparación del progreso.**
+
+Posición global y avance de otros jugadores.
+
+![Ranking](capturas/11-ranking.png)
+
+**Figura 12. Vitrina de premios.**
+
+Insignias obtenidas y pendientes.
+
+![Premios](capturas/12-vitrina-premios.png)
+
+**Figura 13. Administración de avatares personalizados.**
+
+Creación, modificación y activación o desactivación de imágenes.
+
+![Avatares](capturas/13-perfil-avatar.png)
+
+**Figura 14. Calificaciones y sugerencias.**
+
+Valoración de temas y propuestas de nuevas categorías.
+
+![Calificaciones](capturas/14-calificar.png)
+
+### 10.3. Acceso mediante códigos QR
+
+**Figura 15. Generación de retos QR.**
+
+Configuración de retos y generación de códigos QR desde el panel.
+
+![Generación QR](capturas/25-qr-generado.png)
+
+**Figura 16. Acceso a un reto QR desde un dispositivo móvil.**
+
+Apertura del reto mediante el escaneo del código.
+
+![Acceso QR móvil](capturas/15-qr-celular.png)
+
+### 10.4. Panel administrativo
+
+**Figura 17. Validación de errores en el inicio de sesión.**
+
+Mensajes de validación y control de intentos fallidos.
+
+![Login administrativo](capturas/16-login-errores.png)
+
+**Figura 18. Dashboard administrativo.**
+
+Indicadores generales y estadísticas del sistema.
+
+![Dashboard](capturas/17-dashboard.png)
+
+**Figura 19. Gestión de usuarios con DataTables.**
+
+Listado, búsqueda, ordenamiento y paginación.
+
+![Usuarios](capturas/18-usuarios-datatable.png)
+
+**Figura 20. Protección del campo cédula.**
+
+Restricción de modificación del identificador del usuario.
+
+![Cédula protegida](capturas/19-usuario-cedula-bloqueada.png)
+
+**Figura 21. Administración de temas.**
+
+Operaciones CRUD para las categorías de conocimiento.
+
+![Temas](capturas/20-temas.png)
+
+**Figura 22. Administración de preguntas.**
+
+Listado y filtrado por tema y nivel.
+
+![Preguntas](capturas/21-preguntas-filtradas.png)
+
+**Figura 23. Configuración de preguntas.**
+
+Definición del tipo, opciones, respuesta correcta y explicación.
+
+![Formulario pregunta](capturas/22-formulario-pregunta.png)
+
+**Figura 24. Administración de premios.**
+
+Configuración de insignias y puntos de bonificación.
+
+![Premios](capturas/23-premios.png)
+
+**Figura 25. Administración de avatares.**
+
+Gestión del catálogo y estados de disponibilidad.
+
+![Avatares administrativos](capturas/24-avatares-activo.png)
+
+### 10.5. Reportes y control de errores
+
+**Figura 26. Reportes y estadísticas.**
+
+Información de jugadores, partidas, puntuaciones y tiempos.
+
+![Reportes](capturas/26-reportes.png)
+
+**Figura 27. Exportación de reportes a Excel.**
+
+Archivo `.xlsx` con información organizada en diferentes hojas.
+
+![Excel](capturas/27-excel.png)
+
+**Figura 28. Consulta de calificaciones.**
+
+Resultados de las valoraciones y sugerencias de los jugadores.
+
+![Calificaciones administrativas](capturas/28-calificaciones.png)
+
+**Figura 29. Visualización de errores en desarrollo.**
+
+Información técnica de excepciones y trazas.
+
+![Errores](capturas/29-error-desarrollo.png)
+
+### 10.6. Implementación técnica
+
+**Figura 30. Patrón Singleton en la conexión a la base de datos.**
+
+Administración centralizada de la instancia PDO.
+
+![Singleton](capturas/30-codigo-singleton.png)
+
+**Figura 31. Interfaces del proyecto.**
+
+Implementación de contratos mediante `CrudInterface`.
+
+![Interfaces](capturas/31-codigo-interfaz.png)
+
+**Figura 32. Clase Validador.**
+
+Centralización de reglas de validación y sanitización.
+
+![Validador](capturas/32-codigo-validador.png)
+
+**Figura 33. Organización MVC.**
+
+Separación de modelos, vistas, controladores y componentes centrales.
+
+![Arquitectura MVC](capturas/33-estructura-mvc.png)
+
+---
+
+## 📚 11. Recursos adicionales
+
+| Recurso | Enlace |
+|---|---|
+| 🎬 Video explicativo | [Ver presentación del proyecto en YouTube](https://www.youtube.com/watch?v=qHpwnr4CFY0) |
+| 💾 Base de datos | [database/trivias_db.sql](database/trivias_db.sql) |
+| 📘 Documentación UML | [docs/DOCUMENTACION.md](docs/DOCUMENTACION.md) |
+| 📸 Evidencias | [Carpeta de capturas](capturas/) |
+| 💻 Código fuente | [Repositorio de GitHub](https://github.com/Eloy-S/Proyecto_ciberseguridadII) |
+
+---
+
+## 🎓 12. Autores
+
+Proyecto académico desarrollado por estudiantes de la Facultad de Ingeniería de Sistemas Computacionales de la Universidad Tecnológica de Panamá.
+
+| Integrante |
+|---|
+| Dereck Moreno |
+| Marcos Navarro |
+| Alcibiades Chanis |
+| Eloy Samaniego |
+
+**Universidad Tecnológica de Panamá**  
+Facultad de Ingeniería de Sistemas Computacionales  
+Curso: Desarrollo Web  
+Grupo: 1S3122  
+Período: II Semestre 2026
+
+---
+
+<p align="center">
+  <strong>TriviaLab</strong><br>
+  Aprender, competir y avanzar mediante trivias.
+</p>
